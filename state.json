@@ -1,10 +1,15 @@
 {
-  "episode": 1,
+  "episode": 2,
   "history": [
     {
       "ep": 1,
       "title": "Çimen Mahallesi'nde Büyük Soygun",
       "summary": "Uğur Böceği Leylanın şeker çalma planı, Karınca Kazımın şanssızlığı ve Örümcek Sedatın dramıyla yine ellerinde patlar."
+    },
+    {
+      "ep": 2,
+      "title": "Çimen Mahallesi'nde Gizli Ajan Krizi",
+      "summary": "Mahallede casus sanılan bir domates, Kazım ve arkadaşlarına kahkaha dolu anlar yaşatır."
     }
   ]
 }
