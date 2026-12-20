@@ -3,7 +3,9 @@ name: Shorts
 on:
   schedule:
     # GitHub Actions cron UTC: Türkiye saatiyle yaklaşık 03:00, 11:00 ve 19:00.
-    - cron: "0 0,8,16 * * *"
+    - cron: "0 8 * * *"
+- cron: "0 14 * * *"
+- cron: "30 18 * * *"
   workflow_dispatch:
 
 permissions:
