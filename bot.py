@@ -2,43 +2,79 @@ import asyncio
 import json
 import os
 import random
+import re
 import subprocess
 import time
+from pathlib import Path
 
 import requests
 
+# -----------------------------------------------------------------------------
+# AYARLAR
+# API anahtarları GitHub Secrets üzerinden okunur; dosyaya yazılmaz.
+# Bu sürüm videoları herkese açık yükler.
+# -----------------------------------------------------------------------------
 GEMINI_KEY = os.environ["GEMINI_API_KEY"]
 PIXABAY_KEY = os.environ["PIXABAY_API_KEY"]
-PRIVACY = os.environ.get("PRIVACY", "private")
-UPLOAD = os.environ.get("UPLOAD", "1") == "1"
+YOUTUBE_PRIVACY = "public"
+UPLOAD = os.environ.get("UPLOAD", "1").strip() == "1"
 
-# Ücretsiz Gemini modelleri, sırayla denenir
-MODELS = ["gemini-3.5-flash-lite", "gemini-3.8-flash", "gemini-3.1-flash-lite"]
+MODELS = [
+    "gemini-3.5-flash-lite",
+    "gemini-3.8-flash",
+    "gemini-3.1-flash-lite",
+]
 VOICE = "tr-TR-AhmetNeural"
-STATE_FILE = "state.json"
-WORK = "work"
+STATE_FILE = Path("state.json")
+WORK = Path("work")
 
-# Hikaye dünyası: buradaki karakterleri istediğin gibi değiştirebilirsin
-DUNYA = """Hikayeler 'Çimen Mahallesi' adlı minik bir böcek mahallesinde geçer.
+DUNYA = """Hikâyeler 'Çimen Mahallesi' adlı minik bir böcek mahallesinde geçer.
 Karakterler:
-- Karınca Kazım: çok çalışkan ama sürekli şanssız, her işi ters gider.
-- Uğur Böceği Leyla: kendinden emin, hep büyük planlar yapar ama planlar saçmalıkla biter.
-- Örümcek Sedat: aşırı dramatik, her küçük olayı felaket gibi anlatır.
-- Arı Berk: hızlı konuşan, mahallenin dedikoducusu.
-Ton: komik, absürt, çocuk dostu. Her bölüm kendi içinde bitmeli ama dünya aynı kalmalı."""
+- Karınca Kazım: Çok çalışkan ama sürekli şanssız; her işi ters gider.
+- Uğur Böceği Leyla: Kendinden emin, büyük planlar yapar ama planları saçmalıkla biter.
+- Örümcek Sedat: Aşırı dramatik; her küçük olayı felaket gibi anlatır.
+- Arı Berk: Hızlı konuşan, mahallenin dedikoducusu.
+Ton: Komik, absürt, sıcak ve çocuk dostu. Her bölüm kendi içinde bitmeli,
+karakterlerin kişilikleri ve hikâye dünyası tutarlı kalmalı."""
+
+SESSION = requests.Session()
 
 
 def durum_oku():
-    if os.path.exists(STATE_FILE):
-        with open(STATE_FILE, encoding="utf-8") as f:
-            return json.load(f)
+    if STATE_FILE.exists():
+        try:
+            with STATE_FILE.open("r", encoding="utf-8") as f:
+                data = json.load(f)
+            if not isinstance(data, dict):
+                raise ValueError("state.json biçimi geçersiz")
+            data.setdefault("episode", 0)
+            data.setdefault("history", [])
+            return data
+        except (json.JSONDecodeError, OSError, ValueError) as exc:
+            print("Durum dosyası okunamadı; yeni durum oluşturuluyor:", exc)
     return {"episode": 0, "history": []}
 
 
 def durum_yaz(st):
-    st["history"] = st["history"][-12:]
-    with open(STATE_FILE, "w", encoding="utf-8") as f:
+    st["history"] = st.get("history", [])[-12:]
+    temp = STATE_FILE.with_suffix(".tmp")
+    with temp.open("w", encoding="utf-8") as f:
         json.dump(st, f, ensure_ascii=False, indent=2)
+    temp.replace(STATE_FILE)
+
+
+def json_cozumle(metin):
+    metin = metin.strip()
+    metin = re.sub(r"^```(?:json)?\s*", "", metin, flags=re.IGNORECASE)
+    metin = re.sub(r"\s*```$", "", metin)
+    try:
+        return json.loads(metin)
+    except json.JSONDecodeError:
+        bas = metin.find("{")
+        son = metin.rfind("}")
+        if bas >= 0 and son > bas:
+            return json.loads(metin[bas : son + 1])
+        raise
 
 
 def gemini(prompt):
@@ -46,186 +82,285 @@ def gemini(prompt):
     for model in MODELS:
         for deneme in range(2):
             try:
-                r = requests.post(
+                response = SESSION.post(
                     f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
                     headers={"x-goog-api-key": GEMINI_KEY},
                     json={
                         "contents": [{"parts": [{"text": prompt}]}],
-                        "generationConfig": {"responseMimeType": "application/json", "temperature": 1.0},
+                        "generationConfig": {
+                            "responseMimeType": "application/json",
+                            "temperature": 0.9,
+                        },
                     },
                     timeout=120,
                 )
-                r.raise_for_status()
-                parts = r.json()["candidates"][0]["content"]["parts"]
-                metin = "".join(p.get("text", "") for p in parts if not p.get("thought"))
-                veri = json.loads(metin)
-                if isinstance(veri, list):
-                    veri = veri[0]
-                return veri
-            except Exception as e:
-                son_hata = e
-                print("Gemini hatası", model, e)
+                response.raise_for_status()
+                parts = response.json()["candidates"][0]["content"]["parts"]
+                metin = "".join(
+                    part.get("text", "") for part in parts if not part.get("thought")
+                )
+                data = json_cozumle(metin)
+                if isinstance(data, list) and data:
+                    data = data[0]
+                if not isinstance(data, dict):
+                    raise ValueError("Gemini geçerli bir JSON nesnesi döndürmedi")
+                return data
+            except Exception as exc:
+                son_hata = exc
+                print(f"Gemini hatası ({model}, deneme {deneme + 1}):", exc)
                 time.sleep(3)
     raise RuntimeError(f"Gemini çalışmadı: {son_hata}")
 
 
+def temiz_liste(deger, limit, hashtag=False):
+    if not isinstance(deger, list):
+        return []
+    sonuc = []
+    gorulen = set()
+    for item in deger:
+        item = re.sub(r"\s+", " ", str(item)).strip()
+        if not item:
+            continue
+        if hashtag:
+            item = "#" + re.sub(r"[^\wğüşöçıİĞÜŞÖÇ]", "", item.lstrip("#"), flags=re.UNICODE)
+        else:
+            item = item.lstrip("#").strip()
+        key = item.casefold()
+        if item and key not in gorulen:
+            sonuc.append(item)
+            gorulen.add(key)
+        if len(sonuc) >= limit:
+            break
+    return sonuc
+
+
 def hikaye_yaz(st, ep):
     gecmis = "\n".join(
-        f"Bölüm {h['ep']}: {h['title']} - {h['summary']}" for h in st["history"][-6:]
-    ) or "Henüz bölüm yok, bu ilk bölüm."
-    prompt = f"""Sen komik, absürt Türkçe YouTube Shorts hikayeleri yazan bir senaristsin.
+        f"Bölüm {h.get('ep', '?')}: {h.get('title', '')} - {h.get('summary', '')}"
+        for h in st.get("history", [])[-6:]
+    ) or "Henüz bölüm yok; bu ilk bölüm."
 
-DÜNYA:
+    prompt = f"""Sen deneyimli bir Türkçe YouTube Shorts senaristi ve YouTube SEO editörüsün.
+
+HİKÂYE DÜNYASI:
 {DUNYA}
 
 ÖNCEKİ BÖLÜMLER:
 {gecmis}
 
-GÖREV: Bölüm {ep} için yeni bir hikaye yaz. Önceki bölümlerle tutarlı ol, aynı fikri tekrar etme.
-Kurallar:
-- Türkçe, konuşma dilinde, sesli okunacak. 90-120 kelime.
-- İlk cümle izleyiciyi yakalayan bir kanca olsun. Son cümle espri ya da merak uyandıran bir bitiş olsun.
-- Sahne tarifi, parantez, emoji, hashtag yazma. Sadece anlatıcının okuyacağı metin.
-- Şiddet, küfür, gerçek kişi ve marka yok.
+GÖREV:
+Bölüm {ep} için özgün, eğlenceli, akıcı ve izleyiciyi sonuna kadar tutacak bir hikâye oluştur.
 
-JSON döndür, şu alanlarla:
-title: en fazla 60 karakter, merak uyandıran Türkçe başlık
-script: okunacak metin
-summary: hikayenin tek cümlelik özeti
-clips: görüntü için 4 İngilizce stok video arama kelimesi (ör. "ant macro", "ladybug leaf"), hikayedeki böceklere uygun
-tags: 5 Türkçe etiket (# olmadan)
-"""
-    d = gemini(prompt)
-    d["script"] = str(d["script"]).strip()
-    if len(d["script"].split()) < 40:
-        raise RuntimeError("Hikaye çok kısa geldi")
-    d["clips"] = [str(x) for x in d.get("clips", [])][:4] or ["insect macro"]
-    d["tags"] = [str(x) for x in d.get("tags", [])][:8]
-    d["title"] = str(d["title"]).strip()
-    d["summary"] = str(d.get("summary", "")).strip()
-    return d
+HİKÂYE KURALLARI:
+- Hikâye 90-120 kelime olsun; doğal, konuşma dilinde Türkçe kullan.
+- İlk cümle güçlü bir merak kancası olsun.
+- Son cümlede komik, şaşırtıcı veya tatmin edici bir final olsun.
+- Önceki bölümlerin olaylarını veya esprilerini tekrarlama.
+- Karakterlerin kişilikleri ve dünya tutarlılığı korunsun.
+- Sahne tarifi, parantez, emoji veya hashtag hikâye metnine ekleme.
+- Küfür, şiddet, gerçek kişi ve marka kullanma.
+
+YOUTUBE SEO KURALLARI:
+- Başlık Türkçe, doğal, merak uyandırıcı ve en fazla 60 karakter olsun.
+- Açıklama hikâyeye özel, özgün ve yaklaşık 1000-1800 karakter olsun.
+- Açıklamanın ilk iki cümlesi videonun konusunu açıkça anlatsın ve merak uyandırsın.
+- Açıklamada ana konu ve karakterlerle ilgili doğal arama kelimeleri kullan; anahtar kelime doldurma yapma.
+- İzleyiciyi kendi fikrini yorumlarda paylaşmaya ve kanala abone olmaya davet et.
+- Açıklamanın sonunda 6-8 alakalı hashtag ver. Hashtagler açıklama metninden ayrı bir dizi olsun.
+- 15-20 alakalı YouTube video etiketi üret. Etiketler # işareti içermesin; kısa arama ifadeleri olsun.
+- Etiketler birbirinin kopyası olmasın; hikâyenin konusu, karakterler, böcek hikâyeleri ve Türkçe Shorts aramalarını kapsasın.
+- Yanıltıcı, alakasız veya aşırı genel etiket üretme.
+- Stok video araması için 4 kısa İngilizce arama ifadesi ver.
+
+SADECE geçerli JSON döndür. Markdown kod çiti veya JSON dışında açıklama yazma.
+Şu alanları kullan:
+{{
+  "title": "En fazla 60 karakterlik başlık",
+  "script": "Seslendirilecek 90-120 kelimelik hikâye",
+  "summary": "Tek cümlelik özet",
+  "description": "1000-1800 karakterlik SEO uyumlu YouTube açıklaması; hashtagleri buraya ekleme",
+  "clips": ["English stock video query 1", "query 2", "query 3", "query 4"],
+  "hashtags": ["#Shorts", "#TürkçeHikaye"],
+  "tags": ["YouTube etiketi 1", "YouTube etiketi 2"]
+}}"""
+
+    data = gemini(prompt)
+    data["script"] = str(data.get("script", "")).strip()
+    data["title"] = str(data.get("title", f"Çimen Mahallesi | Bölüm {ep}")).strip()[:60]
+    data["summary"] = str(data.get("summary", "")).strip()
+
+    if len(data["script"].split()) < 40:
+        raise RuntimeError("Hikâye çok kısa geldi")
+    if not data["summary"]:
+        data["summary"] = data["script"][:180].rsplit(" ", 1)[0]
+
+    data["clips"] = temiz_liste(data.get("clips"), 4) or [
+        "ant macro", "ladybug on leaf", "spider web macro", "bee flying flower"
+    ]
+    data["hashtags"] = temiz_liste(data.get("hashtags"), 8, hashtag=True)
+    if "#Shorts" not in data["hashtags"]:
+        data["hashtags"].insert(0, "#Shorts")
+    data["hashtags"] = data["hashtags"][:8]
+
+    data["tags"] = temiz_liste(data.get("tags"), 20)
+    defaults = ["Türkçe hikaye", "komik böcek hikayeleri", "Çimen Mahallesi", "YouTube Shorts"]
+    for tag in defaults:
+        if len(data["tags"]) >= 15:
+            break
+        if tag.casefold() not in {x.casefold() for x in data["tags"]}:
+            data["tags"].append(tag)
+
+    description = str(data.get("description", "")).strip()
+    if len(description) < 500:
+        description = (
+            f"{data['title']} | Çimen Mahallesi'nin komik böcek hikâyeleri\n\n"
+            f"{data['summary']}\n\n{data['script']}\n\n"
+            "Karınca Kazım, Uğur Böceği Leyla, Örümcek Sedat ve Arı Berk'in "
+            "eğlenceli maceralarını kaçırma. Sence bu bölümde en komik karakter kimdi? "
+            "Yorumlarda bizimle paylaş! Yeni hikâyeler için kanala abone olmayı unutma."
+        )
+    description = description[:4300].rstrip()
+    description += "\n\n" + " ".join(data["hashtags"])
+    data["description"] = description[:4900]
+
+    # YouTube API etiketlerinin toplam uzunluğu 500 karakteri aşmamalı.
+    safe_tags = []
+    total = 0
+    for tag in data["tags"]:
+        cost = len(tag) + (1 if safe_tags else 0)
+        if total + cost <= 480:
+            safe_tags.append(tag)
+            total += cost
+    data["tags"] = safe_tags
+    return data
 
 
-async def _edge(metin, yol):
+async def _edge(text, path):
     import edge_tts
+    await edge_tts.Communicate(text, VOICE, rate="+5%").save(str(path))
 
-    await edge_tts.Communicate(metin, VOICE, rate="+5%").save(yol)
 
-
-def seslendir(metin, yol):
+def seslendir(text, path):
     for _ in range(3):
         try:
-            asyncio.run(_edge(metin, yol))
-            if os.path.getsize(yol) > 5000:
+            asyncio.run(_edge(text, path))
+            if path.exists() and path.stat().st_size > 5000:
                 return
-        except Exception as e:
-            print("edge-tts hatası", e)
+        except Exception as exc:
+            print("edge-tts hatası:", exc)
             time.sleep(3)
     print("gTTS'e geçiliyor")
     from gtts import gTTS
-
-    gTTS(metin, lang="tr").save(yol)
-
-
-def sure_al(yol):
-    cikti = subprocess.check_output(
-        ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "default=nw=1:nk=1", yol]
-    )
-    return float(cikti.decode().strip())
+    gTTS(text, lang="tr").save(str(path))
 
 
-def srt_zaman(t):
-    ms = int(round(t * 1000))
-    h, ms = divmod(ms, 3600000)
-    m, ms = divmod(ms, 60000)
-    s, ms = divmod(ms, 1000)
-    return f"{h:02}:{m:02}:{s:02},{ms:03}"
+def sure_al(path):
+    output = subprocess.check_output([
+        "ffprobe", "-v", "error", "-show_entries", "format=duration",
+        "-of", "default=nw=1:nk=1", str(path)
+    ])
+    return float(output.decode().strip())
 
 
-def altyazi_yaz(metin, sure, yol):
-    kelimeler = metin.split()
-    parcalar = [" ".join(kelimeler[i : i + 3]) for i in range(0, len(kelimeler), 3)]
-    toplam = sum(len(p) for p in parcalar)
-    t = 0.0
-    satirlar = []
-    for n, p in enumerate(parcalar, 1):
-        d = sure * len(p) / toplam
-        satirlar.append(f"{n}\n{srt_zaman(t)} --> {srt_zaman(t + d)}\n{p}\n")
-        t += d
-    with open(yol, "w", encoding="utf-8") as f:
-        f.write("\n".join(satirlar))
+def srt_zaman(seconds):
+    ms = int(round(seconds * 1000))
+    hours, ms = divmod(ms, 3_600_000)
+    minutes, ms = divmod(ms, 60_000)
+    secs, ms = divmod(ms, 1000)
+    return f"{hours:02}:{minutes:02}:{secs:02},{ms:03}"
 
 
-def klip_indir(sorgu, yol):
-    for q in (sorgu, "insect macro"):
+def altyazi_yaz(text, duration, path):
+    words = text.split()
+    chunks = [" ".join(words[i:i + 3]) for i in range(0, len(words), 3)]
+    total = max(sum(len(chunk) for chunk in chunks), 1)
+    current = 0.0
+    lines = []
+    for number, chunk in enumerate(chunks, 1):
+        part_duration = duration * len(chunk) / total
+        lines.append(
+            f"{number}\n{srt_zaman(current)} --> {srt_zaman(current + part_duration)}\n{chunk}\n"
+        )
+        current += part_duration
+    path.write_text("\n".join(lines), encoding="utf-8")
+
+
+def klip_indir(query, path):
+    for search in (query, "insect macro"):
         try:
-            r = requests.get(
+            response = SESSION.get(
                 "https://pixabay.com/api/videos/",
-                params={"key": PIXABAY_KEY, "q": q, "per_page": 20, "safesearch": "true"},
+                params={"key": PIXABAY_KEY, "q": search, "per_page": 20, "safesearch": "true"},
                 timeout=30,
             )
-            r.raise_for_status()
-            hits = r.json().get("hits", [])
-        except Exception as e:
-            print("Pixabay hatası", q, e)
+            response.raise_for_status()
+            hits = response.json().get("hits", [])
+        except Exception as exc:
+            print("Pixabay hatası", search, exc)
             hits = []
         random.shuffle(hits)
-        for h in hits:
-            v = h.get("videos", {})
-            url = (v.get("medium") or v.get("small") or {}).get("url")
+        for hit in hits:
+            videos = hit.get("videos", {})
+            url = (videos.get("medium") or videos.get("small") or {}).get("url")
             if not url:
                 continue
             try:
-                with requests.get(url, stream=True, timeout=90) as resp:
-                    resp.raise_for_status()
-                    with open(yol, "wb") as f:
-                        for parca in resp.iter_content(1 << 20):
-                            f.write(parca)
-                return True
-            except Exception as e:
-                print("İndirme hatası", e)
+                with SESSION.get(url, stream=True, timeout=90) as response:
+                    response.raise_for_status()
+                    with path.open("wb") as output:
+                        for chunk in response.iter_content(1 << 20):
+                            if chunk:
+                                output.write(chunk)
+                if path.exists() and path.stat().st_size > 10_000:
+                    return True
+            except Exception as exc:
+                print("Klip indirme hatası:", exc)
     return False
 
 
-def calistir(komut):
-    subprocess.run(komut, check=True)
+def calistir(command):
+    subprocess.run(command, check=True)
 
 
-def video_yap(klipler, ses, sure, altyazi, cikti):
-    per = sure / len(klipler) + 0.4
-    parcalar = []
-    for i, k in enumerate(klipler):
-        out = f"{WORK}/p{i}.mp4"
+def video_yap(clips, audio, duration, subtitles, output):
+    segment_duration = duration / len(clips) + 0.4
+    parts = []
+    for index, clip in enumerate(clips):
+        part = WORK / f"part_{index}.mp4"
         calistir([
-            "ffmpeg", "-y", "-loglevel", "error", "-stream_loop", "-1", "-i", k,
-            "-t", f"{per:.2f}",
+            "ffmpeg", "-y", "-loglevel", "error", "-stream_loop", "-1", "-i", str(clip),
+            "-t", f"{segment_duration:.2f}",
             "-vf", "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,fps=30,setsar=1",
-            "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "24", "-pix_fmt", "yuv420p", out,
+            "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "24",
+            "-pix_fmt", "yuv420p", str(part),
         ])
-        parcalar.append(out)
-    with open(f"{WORK}/liste.txt", "w") as f:
-        for p in parcalar:
-            f.write(f"file '{os.path.abspath(p)}'\n")
-    stil = (
+        parts.append(part)
+
+    list_file = WORK / "concat_list.txt"
+    with list_file.open("w", encoding="utf-8") as file:
+        for part in parts:
+            file.write(f"file '{part.resolve().as_posix()}'\n")
+
+    style = (
         "FontName=DejaVu Sans,FontSize=58,Bold=1,Alignment=2,MarginV=320,"
         "Outline=4,Shadow=0,PrimaryColour=&H00FFFFFF,OutlineColour=&H00000000"
     )
+    subtitle_filter = f"subtitles='{subtitles.resolve().as_posix()}':original_size=1080x1920:force_style='{style}'"
     calistir([
-        "ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", f"{WORK}/liste.txt",
-        "-i", ses,
-        "-vf", f"subtitles={altyazi}:original_size=1080x1920:force_style='{stil}'",
-        "-map", "0:v", "-map", "1:a",
-        "-c:v", "libx264", "-preset", "veryfast", "-crf", "24", "-pix_fmt", "yuv420p",
-        "-c:a", "aac", "-b:a", "128k", "-shortest", cikti,
+        "ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0",
+        "-i", str(list_file), "-i", str(audio), "-vf", subtitle_filter,
+        "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-preset", "veryfast",
+        "-crf", "24", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k",
+        "-shortest", str(output),
     ])
 
 
-def yukle(yol, baslik, aciklama, etiketler):
+def yukle(path, title, description, tags):
     from google.oauth2.credentials import Credentials
     from googleapiclient.discovery import build
     from googleapiclient.http import MediaFileUpload
 
-    creds = Credentials(
+    credentials = Credentials(
         None,
         refresh_token=os.environ["YT_REFRESH_TOKEN"],
         token_uri="https://oauth2.googleapis.com/token",
@@ -233,68 +368,83 @@ def yukle(yol, baslik, aciklama, etiketler):
         client_secret=os.environ["YT_CLIENT_SECRET"],
         scopes=["https://www.googleapis.com/auth/youtube.upload"],
     )
-    yt = build("youtube", "v3", credentials=creds)
-    govde = {
+    youtube = build("youtube", "v3", credentials=credentials)
+    body = {
         "snippet": {
-            "title": f"{baslik[:80]} #Shorts",
-            "description": aciklama,
-            "tags": etiketler,
+            "title": title[:100],
+            "description": description,
+            "tags": tags,
             "categoryId": "24",
             "defaultLanguage": "tr",
+            "defaultAudioLanguage": "tr",
         },
-        "status": {"privacyStatus": PRIVACY, "selfDeclaredMadeForKids": False},
+        "status": {
+            "privacyStatus": YOUTUBE_PRIVACY,
+            "selfDeclaredMadeForKids": False,
+        },
     }
-    istek = yt.videos().insert(
+    request = youtube.videos().insert(
         part="snippet,status",
-        body=govde,
-        media_body=MediaFileUpload(yol, chunksize=-1, resumable=True, mimetype="video/mp4"),
+        body=body,
+        media_body=MediaFileUpload(
+            str(path), chunksize=-1, resumable=True, mimetype="video/mp4"
+        ),
     )
-    cevap = None
-    while cevap is None:
-        _, cevap = istek.next_chunk()
-    print("Yüklendi: https://youtube.com/shorts/" + cevap["id"], "| gizlilik:", PRIVACY)
+    response = None
+    while response is None:
+        status, response = request.next_chunk()
+        if status:
+            print(f"YouTube yükleme: %{int(status.progress() * 100)}")
+    video_id = response["id"]
+    print(f"Yüklendi: https://youtube.com/shorts/{video_id} | gizlilik: {YOUTUBE_PRIVACY}")
+    return video_id
 
 
 def main():
-    os.makedirs(WORK, exist_ok=True)
-    st = durum_oku()
-    ep = st["episode"] + 1
-    print("Bölüm", ep)
+    WORK.mkdir(parents=True, exist_ok=True)
+    state = durum_oku()
+    episode = int(state.get("episode", 0)) + 1
+    print("Bölüm", episode)
 
-    d = hikaye_yaz(st, ep)
-    print("Başlık:", d["title"])
+    data = hikaye_yaz(state, episode)
+    print("Başlık:", data["title"])
+    print("Açıklama karakter sayısı:", len(data["description"]))
+    print("YouTube etiketi sayısı:", len(data["tags"]))
+    print("Hashtag sayısı:", len(data["hashtags"]))
 
-    ses = f"{WORK}/ses.mp3"
-    seslendir(d["script"], ses)
-    sure = sure_al(ses)
-    print("Ses süresi:", round(sure, 1), "sn")
+    audio = WORK / "voice.mp3"
+    seslendir(data["script"], audio)
+    duration = sure_al(audio)
+    print("Ses süresi:", round(duration, 1), "sn")
 
-    altyazi = f"{WORK}/altyazi.srt"
-    altyazi_yaz(d["script"], sure, altyazi)
+    subtitles = WORK / "subtitles.srt"
+    altyazi_yaz(data["script"], duration, subtitles)
 
-    klipler = []
-    for i, q in enumerate(d["clips"]):
-        yol = f"{WORK}/k{i}.mp4"
-        if klip_indir(q, yol):
-            klipler.append(yol)
-    if not klipler:
+    clips = []
+    for index, query in enumerate(data["clips"]):
+        clip_path = WORK / f"clip_{index}.mp4"
+        if klip_indir(query, clip_path):
+            clips.append(clip_path)
+    if not clips:
         raise RuntimeError("Hiç stok video indirilemedi")
 
-    cikti = f"{WORK}/final.mp4"
-    video_yap(klipler, ses, sure, altyazi, cikti)
+    output = WORK / "final.mp4"
+    video_yap(clips, audio, duration, subtitles, output)
 
-    aciklama = (
-        f"{d['summary']}\n\nBölüm {ep}\n\n#Shorts #böcek #hikaye\n"
-        "Görüntüler: Pixabay. Seslendirme yapay zekadır."
-    )
     if UPLOAD:
-        yukle(cikti, d["title"], aciklama, d["tags"])
-        st["episode"] = ep
-        st["history"].append({"ep": ep, "title": d["title"], "summary": d["summary"]})
-        durum_yaz(st)
+        video_id = yukle(output, data["title"], data["description"], data["tags"])
+        state["episode"] = episode
+        state.setdefault("history", []).append({
+            "ep": episode,
+            "title": data["title"],
+            "summary": data["summary"],
+        })
+        state["last_video_id"] = video_id
+        durum_yaz(state)
     else:
-        print("UPLOAD=0, yükleme atlandı. Video:", cikti)
+        print("UPLOAD=0; yükleme atlandı. Video:", output)
 
 
 if __name__ == "__main__":
     main()
+    
