@@ -1,5 +1,5 @@
 {
-  "episode": 3,
+  "episode": 4,
   "history": [
     {
       "ep": 1,
@@ -15,7 +15,13 @@
       "ep": 3,
       "title": "Çimen Mahallesi'nde Uzaylı İstilası Şoku!",
       "summary": "Çimen Mahallesi'nde düşen mavi bir bonibon, uzaylı istilası sanılarak büyük bir kaosa yol açar."
+    },
+    {
+      "ep": 4,
+      "title": "Ya Tüm Şehirler Ormana Dönüşseydi?",
+      "summary": "Beton şehirlerin bir gecede devasa ağaçlara ve ormanlara dönüşmesi durumunda insan yaşamının ve mimarinin nasıl adapte olacağını inceleyen alternatif bir gelecek senaryosu.",
+      "category": "Gelecek dünyası ve şehirler"
     }
   ],
-  "last_video_id": "lcuXxVaaZkw"
+  "last_video_id": "NDBZwSfcEiY"
 }
