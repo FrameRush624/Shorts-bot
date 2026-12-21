@@ -5,6 +5,7 @@ import random
 import re
 import subprocess
 import time
+from datetime import date, timedelta
 from pathlib import Path
 
 import requests
@@ -29,6 +30,7 @@ MODELS = [
 ]
 GEMINI_TOPLAM_SURE = 600  # Gemini için en fazla 10 dakika harca (saniye)
 VOICE = "tr-TR-AhmetNeural"
+CHANNEL_STRATEGY_FILE = Path("memory/channel_strategy.json")
 STATE_FILE = Path("state.json")
 WORK = Path("work")
 
@@ -159,6 +161,8 @@ def hikaye_yaz_tek(st, ep):
         f"{h.get('category', '')} | {h.get('title', '')} | {h.get('summary', '')}"
         for h in st.get("history", [])[-40:]
     ) or "Henüz video yok."
+    strategy = strateji_oku()
+    strategy_text = json.dumps(strategy, ensure_ascii=False, indent=2)
 
     prompt = f"""Sen Türkçe, yüksek izlenme potansiyelli YouTube Shorts videoları yazan bir senarist ve görsel yönetmensin.
 
@@ -166,6 +170,9 @@ KANAL KONSEPTİ: {KANAL_KONSEPTI}
 KATEGORİLER: {', '.join(KATEGORILER)}
 ÖNCEKİ VİDEOLAR (bunları ve benzer fikirleri tekrarlama):
 {gecmis}
+
+KANAL ANALİZİNDEN ÖĞRENİLEN STRATEJİ (öncelik ver, ancak çeşitliliği koru):
+{strategy_text}
 
 Bölüm {ep} için bu kategorilerden birini seç. Kategori dağılımını çeşitlendir; art arda aynı kategoriye saplanma.
 İçerik; dünya, insanlık, hayvanlar, doğa, teknoloji, bilim veya alternatif tarih hakkında olabilir.
@@ -187,6 +194,8 @@ SADECE geçerli JSON döndür:
   "title": "60 karakteri geçmeyen merak uyandırıcı başlık",
   "script": "seslendirilecek anlatım",
   "summary": "tek cümlelik özet",
+  "hook": "ilk 1-2 saniyede söylenecek en güçlü kısa açılış cümlesi",
+  "mood": "mysterious|epic|curious|tense|wonder",
   "description": "konuya özel, doğal ve 500-1800 karakterlik YouTube açıklaması; hashtagleri ekleme",
   "scenes": [
     {{"visual": "specific English stock video search phrase", "beat": "bu görüntünün anlattığı kısa sahne"}},
@@ -205,6 +214,10 @@ SADECE geçerli JSON döndür:
     data["script"] = str(data.get("script", "")).strip()
     data["title"] = str(data.get("title", f"Ya Böyle Olsaydı? | {ep}")).strip()[:60]
     data["summary"] = str(data.get("summary", "")).strip()
+    data["hook"] = str(data.get("hook", "")).strip() or (data["script"].split(".")[0].strip() + ".")
+    if data["hook"] and not data["script"].casefold().startswith(data["hook"].casefold()[:min(24, len(data["hook"]))]):
+        data["script"] = data["hook"] + " " + data["script"]
+    data["mood"] = str(data.get("mood", "wonder")).strip().lower()
     data["category"] = str(data.get("category", "Genel senaryolar")).strip()
     if len(data["script"].split()) < 65:
         raise RuntimeError("Senaryo 30 saniyelik alt sınıra göre çok kısa")
@@ -252,6 +265,147 @@ def hikaye_yaz(st, ep):
             son = exc
             print(f"Senaryo reddedildi ({deneme + 1}/3): {exc}", flush=True)
     raise RuntimeError(f"Geçerli senaryo üretilemedi: {son}")
+
+
+def strateji_oku():
+    """Analyst tarafından güncellenen, üretim prompt'una aktarılan kalıcı kanal stratejisi."""
+    default = {
+        "version": 1,
+        "principles": [
+            "İlk 2 saniyede doğrudan şaşırtıcı varsayımı göster.",
+            "Her sahne anlatılan cümleyle somut biçimde eşleşsin.",
+            "Gereksiz giriş ve tekrar kullanma.",
+            "Finalde izleyiciyi yorum yapmaya teşvik eden güçlü bir sonuç veya soru bırak."
+        ],
+        "successful_topics": [],
+        "weak_topics": [],
+        "successful_hook_patterns": [],
+        "avoid": [],
+        "last_updated": None
+    }
+    try:
+        if CHANNEL_STRATEGY_FILE.exists():
+            data = json.loads(CHANNEL_STRATEGY_FILE.read_text(encoding="utf-8"))
+            if isinstance(data, dict):
+                default.update(data)
+    except (OSError, json.JSONDecodeError) as exc:
+        print("Kanal stratejisi okunamadı:", exc)
+    return default
+
+
+def prosedurel_muzik_uret(path, duration, mood):
+    """Harici telifli parça kullanmadan FFmpeg ile düşük seviyeli ambient ses yatağı üretir."""
+    mood_freq = {
+        "mysterious": (110, 164.81, 220),
+        "epic": (73.42, 110, 146.83),
+        "tense": (98, 146.83, 196),
+        "curious": (130.81, 196, 261.63),
+        "wonder": (110, 164.81, 246.94),
+    }
+    f1, f2, f3 = mood_freq.get(mood, mood_freq["wonder"])
+    d = max(1.0, float(duration) + 0.5)
+    source = (
+        f"aevalsrc=0.035*sin(2*PI*{f1}*t)+0.022*sin(2*PI*{f2}*t)+"
+        f"0.012*sin(2*PI*{f3}*t):s=44100:d={d:.2f}"
+    )
+    calistir([
+        "ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", source,
+        "-af", f"afade=t=in:st=0:d=1.5,afade=t=out:st={max(0,d-2):.2f}:d=2,alimiter=limit=0.8",
+        "-t", f"{d:.2f}", "-ar", "44100", "-ac", "2",
+        "-codec:a", "libmp3lame", "-b:a", "128k", str(path)
+    ])
+
+
+def ses_efekti_uret(path, duration):
+    """Sahne geçişleri için kısa, sentetik whoosh efektleri."""
+    d = max(1.0, float(duration))
+    source = f"anoisesrc=color=white:duration={d:.2f}:sample_rate=44100"
+    calistir([
+        "ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", source,
+        "-af", "highpass=f=900,lowpass=f=6500,volume=0.10,tremolo=f=2:d=0.6,"
+              "afade=t=in:st=0:d=0.08,"
+              f"afade=t=out:st={max(0,d-0.18):.2f}:d=0.18",
+        "-t", f"{d:.2f}", "-ar", "44100", "-ac", "2",
+        "-codec:a", "libmp3lame", "-b:a", "96k", str(path)
+    ])
+
+
+def kapak_yap(clip, title, output):
+    """İlk sahneden dikey Shorts kapak karesi üretir."""
+    words = re.sub(r"[^0-9A-Za-zÇĞİÖŞÜçğıöşü?!.:, -]", "", title).strip()
+    words = words[:52]
+    # drawtext metnini güvenli kaçır
+    escaped = words.replace("\\", "\\\\").replace(":", "\\:").replace("'", "\\'").replace("%", "\\%")
+    lines = []
+    current = ""
+    for word in escaped.split():
+        if len(current) + len(word) > 17 and current:
+            lines.append(current)
+            current = word
+        else:
+            current = (current + " " + word).strip()
+    if current:
+        lines.append(current)
+    text = r"\n".join(lines[:3])
+    vf = (
+        "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,"
+        "eq=contrast=1.12:saturation=1.18,"
+        f"drawbox=x=45:y=1120:w=990:h=520:color=black@0.48:t=fill,"
+        f"drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf:"
+        f"text='{text}':fontcolor=white:fontsize=82:line_spacing=16:"
+        "borderw=5:bordercolor=black:x=(w-text_w)/2:y=1260"
+    )
+    try:
+        calistir([
+            "ffmpeg", "-y", "-loglevel", "error", "-ss", "1.0", "-i", str(clip),
+            "-frames:v", "1", "-vf", vf, "-q:v", "2", str(output)
+        ])
+        return output.exists() and output.stat().st_size > 10000
+    except Exception as exc:
+        print("Kapak üretilemedi:", exc)
+        return False
+
+
+def kapak_yukle(video_id, image_path):
+    """YouTube Data API thumbnails.set; kanal uygunluğu/işlem durumu nedeniyle başarısız olabilir."""
+    try:
+        from google.oauth2.credentials import Credentials
+        from googleapiclient.discovery import build
+        from googleapiclient.http import MediaFileUpload
+        credentials = Credentials(
+            None,
+            refresh_token=os.environ["YT_REFRESH_TOKEN"],
+            token_uri="https://oauth2.googleapis.com/token",
+            client_id=os.environ["YT_CLIENT_ID"],
+            client_secret=os.environ["YT_CLIENT_SECRET"],
+            scopes=["https://www.googleapis.com/auth/youtube.upload"],
+        )
+        youtube = build("youtube", "v3", credentials=credentials)
+        # thumbnails.set işlemini video işlenmeden göndermemek için sınırlı süre bekle.
+        ready = False
+        for attempt in range(18):
+            info = youtube.videos().list(part="processingDetails", id=video_id).execute()
+            items = info.get("items", [])
+            status = items[0].get("processingDetails", {}).get("processingStatus") if items else None
+            if status == "succeeded":
+                ready = True
+                break
+            if status == "failed":
+                print("YouTube video işleme başarısız; özel kapak atlandı.")
+                return False
+            time.sleep(10)
+        if not ready:
+            print("Video işleme henüz tamamlanmadı; özel kapak atlandı.")
+            return False
+        youtube.thumbnails().set(
+            videoId=video_id,
+            media_body=MediaFileUpload(str(image_path), mimetype="image/jpeg", resumable=False)
+        ).execute()
+        print("Özel Shorts kapağı yüklendi.")
+        return True
+    except Exception as exc:
+        print("Özel kapak yüklenemedi (video yine yayında):", exc)
+        return False
 
 
 async def _edge(text, path):
@@ -341,16 +495,25 @@ def calistir(command):
     subprocess.run(command, check=True)
 
 
-def video_yap(clips, audio, duration, subtitles, output):
+def video_yap(clips, audio, duration, subtitles, output, mood="wonder"):
     segment_duration = duration / len(clips) + 0.4
     parts = []
     for index, clip in enumerate(clips):
         part = WORK / f"part_{index}.mp4"
+        # Her sahnede yavaş kamera yaklaşması ve hafif renk/kontrast düzenlemesi.
+        motion_filter = (
+            "scale=1180:2100:force_original_aspect_ratio=increase,"
+            "crop=1180:2100,"
+            "zoompan=z='min(zoom+0.0007,1.07)':"
+            "x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':"
+            "d=1:s=1080x1920:fps=30,"
+            "eq=contrast=1.08:saturation=1.12:brightness=0.01,"
+            "fps=30,setsar=1"
+        )
         calistir([
             "ffmpeg", "-y", "-loglevel", "error", "-stream_loop", "-1", "-i", str(clip),
-            "-t", f"{segment_duration:.2f}",
-            "-vf", "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,fps=30,setsar=1",
-            "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "24",
+            "-t", f"{segment_duration:.2f}", "-vf", motion_filter,
+            "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "23",
             "-pix_fmt", "yuv420p", str(part),
         ])
         parts.append(part)
@@ -362,14 +525,27 @@ def video_yap(clips, audio, duration, subtitles, output):
 
     style = (
         "FontName=DejaVu Sans,FontSize=58,Bold=1,Alignment=2,MarginV=320,"
-        "Outline=4,Shadow=0,PrimaryColour=&H00FFFFFF,OutlineColour=&H00000000"
+        "Outline=4,Shadow=1,PrimaryColour=&H00FFFFFF,OutlineColour=&H00000000"
     )
     subtitle_filter = f"subtitles='{subtitles.resolve().as_posix()}':original_size=1080x1920:force_style='{style}'"
+
+    music = WORK / "music_bed.mp3"
+    sfx = WORK / "transition_sfx.mp3"
+    prosedurel_muzik_uret(music, duration, mood)
+    ses_efekti_uret(sfx, duration)
+
+    # Seslendirme önde, müzik ve geçiş sesleri düşük seviyede.
     calistir([
-        "ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0",
-        "-i", str(list_file), "-i", str(audio), "-vf", subtitle_filter,
-        "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-preset", "veryfast",
-        "-crf", "24", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k",
+        "ffmpeg", "-y", "-loglevel", "error",
+        "-f", "concat", "-safe", "0", "-i", str(list_file),
+        "-i", str(audio), "-i", str(music), "-i", str(sfx),
+        "-filter_complex",
+        "[1:a]volume=1.0[voice];[2:a]volume=0.32[music];"
+        "[3:a]volume=0.18[sfx];[voice][music][sfx]amix=inputs=3:duration=first:dropout_transition=2,"
+        "alimiter=limit=0.95[aout]",
+        "-vf", subtitle_filter,
+        "-map", "0:v", "-map", "[aout]", "-c:v", "libx264", "-preset", "veryfast",
+        "-crf", "23", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k",
         "-shortest", str(output),
     ])
 
@@ -457,16 +633,24 @@ def main():
         clips.append(clip_path)
 
     output = WORK / "final.mp4"
-    video_yap(clips, audio, duration, subtitles, output)
+    video_yap(clips, audio, duration, subtitles, output, data.get("mood", "wonder"))
+    thumbnail = WORK / "thumbnail.jpg"
+    thumbnail_ok = kapak_yap(clips[0], data["title"], thumbnail)
 
     if UPLOAD:
         video_id = yukle(output, data["title"], data["description"], data["tags"])
+        if thumbnail_ok:
+            kapak_yukle(video_id, thumbnail)
         state["episode"] = episode
         state.setdefault("history", []).append({
             "ep": episode,
+            "video_id": video_id,
             "title": data["title"],
             "summary": data["summary"],
             "category": data["category"],
+            "hook": data.get("hook", ""),
+            "mood": data.get("mood", "wonder"),
+            "published_at": date.today().isoformat(),
         })
         state["last_video_id"] = video_id
         durum_yaz(state)
