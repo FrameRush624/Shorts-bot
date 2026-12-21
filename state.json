@@ -1,5 +1,5 @@
 {
-  "episode": 6,
+  "episode": 7,
   "history": [
     {
       "ep": 1,
@@ -33,7 +33,13 @@
       "title": "Ya İnsanlar Fotosentez Yapsaydı?",
       "summary": "İnsanların bitkiler gibi fotosentez yaparak güneş ışığıyla beslendiği alternatif bir geleceği inceliyoruz.",
       "category": "İnsanlığın geleceği ve insan vücudu"
+    },
+    {
+      "ep": 7,
+      "title": "Ya Dünya'nın Yerçekimi Bir Anda Yarıya İnseydi?",
+      "summary": "Yerçekiminin yarıya düşmesiyle ortaya çıkacak fiziksel ve çevresel değişimlerin insan yaşamı üzerindeki etkilerini keşfediyoruz.",
+      "category": "Doğa, iklim ve gezegen senaryoları"
     }
   ],
-  "last_video_id": "vCia0O4bZZE"
+  "last_video_id": "uPM5cnE9V_4"
 }
