@@ -1,5 +1,5 @@
 {
-  "episode": 8,
+  "episode": 9,
   "history": [
     {
       "ep": 1,
@@ -45,7 +45,13 @@
       "title": "Ya İnternet Bir Anda Tamamen Yok Olsaydı?",
       "summary": "İnternetin ani yok oluşunun günlük yaşamı ve küresel sistemleri nasıl alt üst edeceğini inceleyen alternatif bir gelecek senaryosu.",
       "category": "Bilim ve geleceğin teknolojileri"
+    },
+    {
+      "ep": 9,
+      "title": "Ya Ay Hiç Var Olmasaydı?",
+      "summary": "Ay'ın hiç var olmaması durumunda Dünya'nın eksen eğikliğinin bozulacağı, gelgitlerin yok olacağı ve ekosistemin tamamen değişeceği alternatif bir senaryo.",
+      "category": "Alternatif tarih ve ya şöyle olsaydı senaryoları"
     }
   ],
-  "last_video_id": "q97-tbpMqTM"
+  "last_video_id": "m2OgipG8ic4"
 }
