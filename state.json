@@ -1,5 +1,5 @@
 {
-  "episode": 7,
+  "episode": 8,
   "history": [
     {
       "ep": 1,
@@ -39,7 +39,13 @@
       "title": "Ya Dünya'nın Yerçekimi Bir Anda Yarıya İnseydi?",
       "summary": "Yerçekiminin yarıya düşmesiyle ortaya çıkacak fiziksel ve çevresel değişimlerin insan yaşamı üzerindeki etkilerini keşfediyoruz.",
       "category": "Doğa, iklim ve gezegen senaryoları"
+    },
+    {
+      "ep": 8,
+      "title": "Ya İnternet Bir Anda Tamamen Yok Olsaydı?",
+      "summary": "İnternetin ani yok oluşunun günlük yaşamı ve küresel sistemleri nasıl alt üst edeceğini inceleyen alternatif bir gelecek senaryosu.",
+      "category": "Bilim ve geleceğin teknolojileri"
     }
   ],
-  "last_video_id": "uPM5cnE9V_4"
+  "last_video_id": "q97-tbpMqTM"
 }
