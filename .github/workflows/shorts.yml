@@ -1,16 +1,14 @@
-
 name: Shorts
 
 on:
   schedule:
-    # GitHub Actions cron saatleri UTC'dir
-    - cron: "0 5 * * *"
-    - cron: "0 8 * * *"
-    - cron: "0 11 * * *"
-    - cron: "0 14 * * *"
-    - cron: "0 17 * * *"
-    - cron: "0 20 * * *"
-
+    # GitHub cron saatleri UTC'dir (Türkiye = UTC+3).
+    - cron: "30 4 * * *"   # TR 07:30 sabah yolculuk
+    - cron: "7 9 * * *"    # TR 12:07 öğle arası
+    - cron: "30 12 * * *"  # TR 15:30 okul/iş çıkışı öncesi
+    - cron: "7 15 * * *"   # TR 18:07 iş çıkışı
+    - cron: "30 17 * * *"  # TR 20:30 akşam prime-time
+    - cron: "30 19 * * *"  # TR 22:30 gece kitlesi
   workflow_dispatch:
 
 permissions:
@@ -21,42 +19,43 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  uret:
+  produce:
     runs-on: ubuntu-latest
     timeout-minutes: 30
-
     steps:
       - name: Depoyu indir
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
-      - name: Python kursu
-        uses: actions/setup-python@v5
+      - name: Python kur
+        uses: actions/setup-python@v6
         with:
           python-version: "3.12"
+          cache: pip
 
-      - name: Gerekli araclari kursu
+      - name: Gerekli araçları kur
         run: |
           sudo apt-get update -y
           sudo apt-get install -y ffmpeg fonts-dejavu-core
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
-      - name: Shorts uret ve YouTube'a yukle
+      - name: Shorts üret ve YouTube'a yükle
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
-          YUKLE: "1"
+          UPLOAD: "1"
+          PYTHONUNBUFFERED: "1"
         run: python bot.py
 
-      - name: Konu gecmisini kaydet
+      - name: Konu geçmişini kaydet
         if: always()
         run: |
           git config user.name "shorts-bot"
           git config user.email "bot@users.noreply.github.com"
           git add state.json || true
-          git diff --cached --quiet || git commit -m "Kisa konu gecmisini guncelle"
-          git push
-          
+          git diff --cached --quiet || git commit -m "Konu geçmişini güncelle"
+          git pull --rebase || true
+          git push || true
