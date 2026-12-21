@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "principles": [
+    "İlk 1-2 saniyede varsayımın en şaşırtıcı sonucunu görsel ve sözlü olarak göster.",
+    "İzleyiciyi bekleten uzun giriş, logo veya selamlama kullanma.",
+    "Sahne görüntüsü, o anda anlatılan cümleyle doğrudan eşleşsin.",
+    "Kısa, ritmik anlatım; sahne değişimlerinde anlamlı görsel hareket kullan.",
+    "Performans kararlarını tek videoya göre değil, birden fazla videonun verisine göre ver."
+  ],
+  "successful_topics": [],
+  "weak_topics": [],
+  "successful_hook_patterns": [],
+  "avoid": [],
+  "last_updated": null,
+  "sample_size": 0
+}
