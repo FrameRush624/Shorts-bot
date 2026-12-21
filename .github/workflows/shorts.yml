@@ -1,15 +1,15 @@
+
 name: Shorts
 
 on:
   schedule:
-    # GitHub Actions cron saatleri UTC'dir.
-    
-- cron: "0 5 * * *"
-- cron: "0 8 * * *"
-- cron: "0 11 * * *"
-- cron: "0 14 * * *"
-- cron: "0 17 * * *"
-- cron: "0 20 * * *"
+    # GitHub Actions cron saatleri UTC'dir
+    - cron: "0 5 * * *"
+    - cron: "0 8 * * *"
+    - cron: "0 11 * * *"
+    - cron: "0 14 * * *"
+    - cron: "0 17 * * *"
+    - cron: "0 20 * * *"
 
   workflow_dispatch:
 
@@ -24,37 +24,39 @@ jobs:
   uret:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+
     steps:
       - name: Depoyu indir
         uses: actions/checkout@v4
 
-      - name: Python kur
+      - name: Python kursu
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
 
-      - name: Gerekli araçları kur
+      - name: Gerekli araclari kursu
         run: |
           sudo apt-get update -y
           sudo apt-get install -y ffmpeg fonts-dejavu-core
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
-      - name: Shorts üret ve YouTube'a yükle
+      - name: Shorts uret ve YouTube'a yukle
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
-          UPLOAD: "1"
+          YUKLE: "1"
         run: python bot.py
 
-      - name: Konu geçmişini kaydet
+      - name: Konu gecmisini kaydet
         if: always()
         run: |
           git config user.name "shorts-bot"
           git config user.email "bot@users.noreply.github.com"
           git add state.json || true
-          git diff --cached --quiet || git commit -m "Kısa konu geçmişini güncelle"
+          git diff --cached --quiet || git commit -m "Kisa konu gecmisini guncelle"
           git push
+          
