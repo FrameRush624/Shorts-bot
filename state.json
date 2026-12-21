@@ -1,5 +1,5 @@
 {
-  "episode": 10,
+  "episode": 11,
   "history": [
     {
       "ep": 1,
@@ -57,7 +57,17 @@
       "title": "Ya Zamanı Geri Alabilseydik?",
       "summary": "Kişisel zamanı on saniye geri alma yeteneğinin olduğu alternatif bir dünyada hataların bedelsiz kalışının ve insan gelişimi üzerindeki etkilerinin incelenmesi.",
       "category": "Bilim ve geleceğin teknolojileri"
+    },
+    {
+      "ep": 11,
+      "video_id": "GpT_F1OQeOg",
+      "title": "Ya İnsanlar Hiç Uyumak Zorunda Olmasaydı?",
+      "summary": "İnsanların uyku ihtiyacının tamamen ortadan kalktığı bir dünyada toplumun, ekonominin ve insan zihninin nasıl değişeceğini inceliyoruz.",
+      "category": "İnsanlığın geleceği ve insan vücudu",
+      "hook": "Ömrünüzün üçte birini geri kazansaydınız ne yapardınız?",
+      "mood": "curious",
+      "published_at": "2026-12-21"
     }
   ],
-  "last_video_id": "Es1My082Hsg"
+  "last_video_id": "GpT_F1OQeOg"
 }
