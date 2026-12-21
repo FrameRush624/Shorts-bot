@@ -1,5 +1,5 @@
 {
-  "episode": 5,
+  "episode": 6,
   "history": [
     {
       "ep": 1,
@@ -27,7 +27,13 @@
       "title": "Ya Köpekler Dünyayı Yönetseydi?",
       "summary": "Köpeklerin dünyayı yönettiği ve insanları evcilleştirdiği alternatif bir evrim senaryosu.",
       "category": "Hayvanlar ve hayvanların olası evrimi"
+    },
+    {
+      "ep": 6,
+      "title": "Ya İnsanlar Fotosentez Yapsaydı?",
+      "summary": "İnsanların bitkiler gibi fotosentez yaparak güneş ışığıyla beslendiği alternatif bir geleceği inceliyoruz.",
+      "category": "İnsanlığın geleceği ve insan vücudu"
     }
   ],
-  "last_video_id": "XHnsf6EvoK4"
+  "last_video_id": "vCia0O4bZZE"
 }
