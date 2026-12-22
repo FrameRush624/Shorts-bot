@@ -1,5 +1,5 @@
 {
-  "episode": 14,
+  "episode": 15,
   "history": [
     {
       "ep": 1,
@@ -97,7 +97,17 @@
       "hook": "Güneş ışığını tamamen unuttuğunuzu hayal edin.",
       "mood": "wonder",
       "published_at": "2026-12-22"
+    },
+    {
+      "ep": 15,
+      "video_id": "SO3lKLt37VY",
+      "title": "Ya Dünya İki Güneşe Sahip Olsaydı?",
+      "summary": "Dünya ikili bir yıldız sisteminde olsaydı, biyolojik ve çevresel değişimlerin insan yaşamı üzerindeki etkilerini inceliyoruz.",
+      "category": "Alternatif tarih ve ya şöyle olsaydı senaryoları",
+      "hook": "Gecelerin tamamen yok olduğu, gökyüzünde iki dev güneşin parladığı bir dünyada uyandığınızı hayal edin.",
+      "mood": "wonder",
+      "published_at": "2026-12-22"
     }
   ],
-  "last_video_id": "Dk_aSZC04ww"
+  "last_video_id": "SO3lKLt37VY"
 }
