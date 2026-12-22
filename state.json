@@ -1,5 +1,5 @@
 {
-  "episode": 16,
+  "episode": 17,
   "history": [
     {
       "ep": 1,
@@ -117,7 +117,17 @@
       "hook": "Ya yapay zeka rüyalarımızı ekrana yansıtabilseydi?",
       "mood": "curious",
       "published_at": "2026-12-22"
+    },
+    {
+      "ep": 17,
+      "video_id": "5Ac4pcgHLzs",
+      "title": "Ya Dinozorlar Hiç Yok Olmasaydı?",
+      "summary": "Göktaşının düşmediği ve dinozorların evrimleşerek zeki bir medeniyet kurduğu alternatif bir dünya senaryosu.",
+      "category": "Alternatif tarih ve ya şöyle olsaydı senaryoları",
+      "hook": "Altmış altı milyon yıl önce o göktaşı dünyaya çarpmasaydı ne olurdu?",
+      "mood": "wonder",
+      "published_at": "2026-12-22"
     }
   ],
-  "last_video_id": "OHd46zJe-xI"
+  "last_video_id": "5Ac4pcgHLzs"
 }
