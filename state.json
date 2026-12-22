@@ -1,5 +1,5 @@
 {
-  "episode": 15,
+  "episode": 16,
   "history": [
     {
       "ep": 1,
@@ -107,7 +107,17 @@
       "hook": "Gecelerin tamamen yok olduğu, gökyüzünde iki dev güneşin parladığı bir dünyada uyandığınızı hayal edin.",
       "mood": "wonder",
       "published_at": "2026-12-22"
+    },
+    {
+      "ep": 16,
+      "video_id": "OHd46zJe-xI",
+      "title": "Ya Yapay Zeka Rüyalarımızı Görebilseydi?",
+      "summary": "İnsan rüyalarının yapay zeka tarafından kaydedilip ekrana yansıtıldığı alternatif bir geleceği inceliyoruz.",
+      "category": "Bilim ve geleceğin teknolojileri",
+      "hook": "Ya yapay zeka rüyalarımızı ekrana yansıtabilseydi?",
+      "mood": "curious",
+      "published_at": "2026-12-22"
     }
   ],
-  "last_video_id": "SO3lKLt37VY"
+  "last_video_id": "OHd46zJe-xI"
 }
