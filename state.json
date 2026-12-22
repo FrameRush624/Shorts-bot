@@ -1,5 +1,5 @@
 {
-  "episode": 11,
+  "episode": 12,
   "history": [
     {
       "ep": 1,
@@ -67,7 +67,17 @@
       "hook": "Ömrünüzün üçte birini geri kazansaydınız ne yapardınız?",
       "mood": "curious",
       "published_at": "2026-12-21"
+    },
+    {
+      "ep": 12,
+      "video_id": "oDD6F-_JPMs",
+      "title": "Ya Bütün Okyanuslar Tatlı Su Olsaydı?",
+      "summary": "Okyanuslardaki tuzun bir anda yok olması durumunda ekosistemin, akıntıların ve küresel iklimin nasıl çökeceğini inceliyoruz.",
+      "category": "Doğa, iklim ve gezegen senaryoları",
+      "hook": "Dünyadaki tüm denizler bir gecede tatlı suya dönüşseydi ne olurdu?",
+      "mood": "mysterious",
+      "published_at": "2026-12-22"
     }
   ],
-  "last_video_id": "GpT_F1OQeOg"
+  "last_video_id": "oDD6F-_JPMs"
 }
