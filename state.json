@@ -1,5 +1,5 @@
 {
-  "episode": 19,
+  "episode": 20,
   "history": [
     {
       "ep": 1,
@@ -147,7 +147,17 @@
       "hook": "Sahra'nın kumları bir gecede uçsuz bucaksız yeşil ormanlara dönüşseydi ne olurdu?",
       "mood": "wonder",
       "published_at": "2026-12-23"
+    },
+    {
+      "ep": 20,
+      "video_id": "cF3zcOu8xc0",
+      "title": "Ya İnsanlar Gece Görüşüne Sahip Olsaydı?",
+      "summary": "İnsan gözünün kedi gibi gece görüşüne sahip olduğu bir dünyada yaşamın nasıl değişeceğini inceliyoruz.",
+      "category": "İnsanlığın geleceği ve insan vücudu",
+      "hook": "Eğer gözlerimiz bir kedi gibi gece görüşüne sahip olsaydı, dünya nasıl görünürdü?",
+      "mood": "wonder",
+      "published_at": "2026-12-23"
     }
   ],
-  "last_video_id": "Xl2Fao-UDR0"
+  "last_video_id": "cF3zcOu8xc0"
 }
