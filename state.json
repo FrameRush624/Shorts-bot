@@ -1,5 +1,5 @@
 {
-  "episode": 20,
+  "episode": 21,
   "history": [
     {
       "ep": 1,
@@ -157,7 +157,17 @@
       "hook": "Eğer gözlerimiz bir kedi gibi gece görüşüne sahip olsaydı, dünya nasıl görünürdü?",
       "mood": "wonder",
       "published_at": "2026-12-23"
+    },
+    {
+      "ep": 21,
+      "video_id": "BnPAIMfqSXM",
+      "title": "Ya Tüm Diller Bir Anda Yok Olsaydı?",
+      "summary": "Dilin aniden yok olduğu bir dünyada, insanlığın teknolojik çöküşünü ve temel iletişim biçimlerine dönüşünü inceliyoruz.",
+      "category": "Bilim ve geleceğin teknolojileri",
+      "hook": "İnsanlığın tek bir dili olmasaydı nasıl anlaşırdık?",
+      "mood": "wonder",
+      "published_at": "2026-12-23"
     }
   ],
-  "last_video_id": "cF3zcOu8xc0"
+  "last_video_id": "BnPAIMfqSXM"
 }
