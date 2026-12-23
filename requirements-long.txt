@@ -1,0 +1,6 @@
+requests
+edge-tts>=7
+gTTS
+google-api-python-client
+google-auth
+Pillow
