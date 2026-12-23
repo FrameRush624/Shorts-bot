@@ -1,5 +1,5 @@
 {
-  "episode": 18,
+  "episode": 19,
   "history": [
     {
       "ep": 1,
@@ -137,7 +137,17 @@
       "hook": "Bütün büyük şehirler gökyüzünde süzülen devasa adalara dönüşseydi ne olurdu?",
       "mood": "wonder",
       "published_at": "2026-12-23"
+    },
+    {
+      "ep": 19,
+      "video_id": "Xl2Fao-UDR0",
+      "title": "Ya Tüm Çöller Bir Anda Ormana Dönüşseydi?",
+      "summary": "Sahra Çölü'nün bir gecede ormana dönüşmesinin iklim ve ekosistem üzerindeki etkileri.",
+      "category": "Doğa, iklim ve gezegen senaryoları",
+      "hook": "Sahra'nın kumları bir gecede uçsuz bucaksız yeşil ormanlara dönüşseydi ne olurdu?",
+      "mood": "wonder",
+      "published_at": "2026-12-23"
     }
   ],
-  "last_video_id": "weR6c4drieg"
+  "last_video_id": "Xl2Fao-UDR0"
 }
