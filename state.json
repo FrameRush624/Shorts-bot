@@ -1,5 +1,5 @@
 {
-  "episode": 22,
+  "episode": 23,
   "history": [
     {
       "ep": 1,
@@ -177,7 +177,25 @@
       "hook": "Ya kuşlar bir anda uçma yeteneklerini tamamen kaybetseydi?",
       "mood": "curious",
       "published_at": "2026-12-23"
+    },
+    {
+      "ep": 23,
+      "video_id": "QygWR6MqBKk",
+      "title": "Ya Tüm Şehirler Camdan Olsaydı?",
+      "summary": "Tüm şehirlerin camdan inşa edildiği bir dünyada mahremiyetin kaybolması ve insan psikolojisinin nasıl etkileneceği inceleniyor.",
+      "category": "Gelecek dünyası ve şehirler",
+      "hook": "Ya tüm şehirler tamamen camdan olsaydı?",
+      "mood": "curious",
+      "published_at": "2026-12-23"
     }
   ],
-  "last_video_id": "7WN4G3y7WS8"
+  "last_video_id": "QygWR6MqBKk",
+  "used_clips": [
+    215259,
+    21118,
+    154510,
+    14385,
+    6403,
+    120382
+  ]
 }
