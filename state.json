@@ -1,5 +1,5 @@
 {
-  "episode": 21,
+  "episode": 22,
   "history": [
     {
       "ep": 1,
@@ -167,7 +167,17 @@
       "hook": "İnsanlığın tek bir dili olmasaydı nasıl anlaşırdık?",
       "mood": "wonder",
       "published_at": "2026-12-23"
+    },
+    {
+      "ep": 22,
+      "video_id": "7WN4G3y7WS8",
+      "title": "Ya Kuşlar Bir Anda Uçmayı Unutsaydı?",
+      "summary": "Kuşların uçma yeteneğini kaybetmesiyle yeryüzü ekosisteminde ve besin zincirinde meydana gelecek radikal değişimlerin incelenmesi.",
+      "category": "Hayvanlar ve hayvanların olası evrimi",
+      "hook": "Ya kuşlar bir anda uçma yeteneklerini tamamen kaybetseydi?",
+      "mood": "curious",
+      "published_at": "2026-12-23"
     }
   ],
-  "last_video_id": "BnPAIMfqSXM"
+  "last_video_id": "7WN4G3y7WS8"
 }
