@@ -1,5 +1,5 @@
 {
-  "episode": 24,
+  "episode": 25,
   "history": [
     {
       "ep": 1,
@@ -197,9 +197,19 @@
       "hook": "Yazının hiç icat edilmediği bir dünyada tarih tamamen unutulurdu.",
       "mood": "mysterious",
       "published_at": "2026-12-24"
+    },
+    {
+      "ep": 25,
+      "video_id": "COzCoUm5mbw",
+      "title": "Ya İnsanlar Bitkilerle Konuşabilseydi?",
+      "summary": "İnsanların bitkilerle iletişim kurabildiği bir dünyada beslenme alışkanlıklarımızın ve etik algımızın nasıl değişeceğini inceliyoruz.",
+      "category": "İnsanlığın geleceği ve insan vücudu",
+      "hook": "Eğer bitkilerin ne düşündüğünü duyabilseydiniz, bahçenizdeki o huzurlu sessizlik bir anda büyük bir gürültüye dönüşürdü.",
+      "mood": "wonder",
+      "published_at": "2026-12-24"
     }
   ],
-  "last_video_id": "T7yWmPLi7Jg",
+  "last_video_id": "COzCoUm5mbw",
   "used_clips": [
     215259,
     21118,
@@ -212,6 +222,12 @@
     846,
     42701,
     199127,
-    73712
+    73712,
+    16111,
+    325498,
+    68564,
+    61678,
+    9584,
+    215920
   ]
 }
