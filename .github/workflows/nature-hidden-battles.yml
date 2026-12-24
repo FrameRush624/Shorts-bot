@@ -38,6 +38,14 @@ jobs:
           UPLOAD: '0'
           PYTHONUNBUFFERED: '1'
         run: python nature_bot.py
+      - name: Upload generated video for review
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: natures-hidden-battles-preview
+          path: work/natures_hidden_battles/final.mp4
+          if-no-files-found: ignore
+          retention-days: 3
       - name: Save only NHB channel state
         if: always()
         run: |
