@@ -1,5 +1,5 @@
 {
-  "episode": 23,
+  "episode": 24,
   "history": [
     {
       "ep": 1,
@@ -187,15 +187,31 @@
       "hook": "Ya tüm şehirler tamamen camdan olsaydı?",
       "mood": "curious",
       "published_at": "2026-12-23"
+    },
+    {
+      "ep": 24,
+      "video_id": "T7yWmPLi7Jg",
+      "title": "Ya Yazı Hiç İcat Edilmeseydi?",
+      "summary": "Yazının hiç icat edilmediği alternatif bir dünyada bilginin sözlü aktarıma dayandığı ve teknolojik gelişimin durduğu bir senaryo.",
+      "category": "Alternatif tarih ve ya şöyle olsaydı senaryoları",
+      "hook": "Yazının hiç icat edilmediği bir dünyada tarih tamamen unutulurdu.",
+      "mood": "mysterious",
+      "published_at": "2026-12-24"
     }
   ],
-  "last_video_id": "QygWR6MqBKk",
+  "last_video_id": "T7yWmPLi7Jg",
   "used_clips": [
     215259,
     21118,
     154510,
     14385,
     6403,
-    120382
+    120382,
+    443,
+    192687,
+    846,
+    42701,
+    199127,
+    73712
   ]
 }
