@@ -1,5 +1,5 @@
 {
-  "episode": 26,
+  "episode": 27,
   "history": [
     {
       "ep": 1,
@@ -217,9 +217,19 @@
       "hook": "Ekvatorun ortasında bile devasa buzullar yükseldiğini hayal edin.",
       "mood": "tense",
       "published_at": "2026-12-24"
+    },
+    {
+      "ep": 27,
+      "video_id": "6ixRNTn87Oo",
+      "title": "Ya Dünya'nın Çekirdeği Bir Anda Soğusaydı?",
+      "summary": "Dünya'nın çekirdeğinin soğuması durumunda manyetik alanın yok olması, atmosferin soyulması ve gezegenin buz tutmasıyla yaşanacak küresel felaket senaryosu.",
+      "category": "Bilim ve geleceğin teknolojileri",
+      "hook": "Dünya'nın çekirdeği bir anda soğusaydı, ayaklarımızın altındaki devasa motor sessizce dururdu.",
+      "mood": "tense",
+      "published_at": "2026-12-24"
     }
   ],
-  "last_video_id": "6rNdhMKljcA",
+  "last_video_id": "6ixRNTn87Oo",
   "used_clips": [
     215259,
     21118,
@@ -244,6 +254,12 @@
     325502,
     58847,
     4933,
-    216981
+    216981,
+    106076,
+    2194,
+    176024,
+    152174,
+    314643,
+    5194
   ]
 }
