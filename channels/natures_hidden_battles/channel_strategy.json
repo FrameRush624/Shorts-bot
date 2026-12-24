@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "channel": "Nature's Hidden Battles",
+  "language": "en",
+  "principles": [
+    "Open with a surprising, verifiable wildlife survival detail in the first two seconds.",
+    "Every visual must match the narrated animal and action; reject unrelated footage.",
+    "Tell one original micro-documentary story, not a generic list of animal facts.",
+    "Distinguish verified behavior from uncertainty; never fabricate statistics or events.",
+    "Use concise natural English narration and a memorable ending."
+  ],
+  "successful_topics": [],
+  "weak_topics": [],
+  "successful_hook_patterns": [],
+  "avoid": [],
+  "last_updated": null,
+  "sample_size": 0
+}
