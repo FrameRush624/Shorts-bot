@@ -240,7 +240,7 @@ SADECE geçerli JSON döndür:
         if benzer(data["title"], eski.get("title", "")) > 0.75:
             raise RuntimeError("Başlık eski bir videoya çok benziyor")
     data["mood"] = str(data.get("mood", "wonder")).strip().lower()
-    data["category"] = str(data.get("category", "Genel senaryolar")).strip()
+    data["category"] = str(data.get("category", "Wildlife survival")).strip()
     if len(data["script"].split()) < 65:
         raise RuntimeError("Senaryo 30 saniyelik alt sınıra göre çok kısa")
     if len(data["script"].split()) > 145:
@@ -270,7 +270,7 @@ SADECE geçerli JSON döndür:
     data["tags"] = temiz_liste(data.get("tags"), 20)
     description = str(data.get("description", "")).strip()
     if len(description) < 300:
-        description = f"{data['title']}\n\n{data['summary']}\n\n{data['script']}\n\nSence böyle bir durumda ne olurdu? Fikrini yorumlara yaz. Yeni senaryolar için abone ol!"
+        description = f"{data['title']}\n\n{data['summary']}\n\n{data['script']}\n\nWhat would you have done to survive? Share your thoughts in the comments and subscribe for more wildlife stories."
     data["description"] = (description[:4300].rstrip() + "\n\n" + " ".join(data["hashtags"]))[:4900]
     if not data["tags"]:
         data["tags"] = ["wildlife", "nature documentary", "animal survival", "predator prey", "animal behavior", "shorts"]
