@@ -1,5 +1,5 @@
 {
-  "episode": 25,
+  "episode": 26,
   "history": [
     {
       "ep": 1,
@@ -207,9 +207,19 @@
       "hook": "Eğer bitkilerin ne düşündüğünü duyabilseydiniz, bahçenizdeki o huzurlu sessizlik bir anda büyük bir gürültüye dönüşürdü.",
       "mood": "wonder",
       "published_at": "2026-12-24"
+    },
+    {
+      "ep": 26,
+      "video_id": "6rNdhMKljcA",
+      "title": "Ya Tüm Dünya Bir Anda Buz Tutsa?",
+      "summary": "Güneşin aniden yok olduğu bir dünyada, gezegenin donmasıyla insanlığın hayatta kalma mücadelesini inceliyoruz.",
+      "category": "Doğa, iklim ve gezegen senaryoları",
+      "hook": "Ekvatorun ortasında bile devasa buzullar yükseldiğini hayal edin.",
+      "mood": "tense",
+      "published_at": "2026-12-24"
     }
   ],
-  "last_video_id": "COzCoUm5mbw",
+  "last_video_id": "6rNdhMKljcA",
   "used_clips": [
     215259,
     21118,
@@ -228,6 +238,12 @@
     68564,
     61678,
     9584,
-    215920
+    215920,
+    47615,
+    283533,
+    325502,
+    58847,
+    4933,
+    216981
   ]
 }
