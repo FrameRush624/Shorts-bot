@@ -1,5 +1,5 @@
 {
-  "episode": 27,
+  "episode": 28,
   "history": [
     {
       "ep": 1,
@@ -227,9 +227,19 @@
       "hook": "Dünya'nın çekirdeği bir anda soğusaydı, ayaklarımızın altındaki devasa motor sessizce dururdu.",
       "mood": "tense",
       "published_at": "2026-12-24"
+    },
+    {
+      "ep": 28,
+      "video_id": "9FVa2Lxizqg",
+      "title": "Ya Kediler Bir Anda Arı Gibi Vızıldasaydı?",
+      "summary": "Kedilerin miyavlamak yerine arı gibi vızıldadığı alternatif bir evrim senaryosu.",
+      "category": "Hayvanlar ve hayvanların olası evrimi",
+      "hook": "Kedilerin miyavlamak yerine arılar gibi vızıldadığını hayal edin.",
+      "mood": "curious",
+      "published_at": "2026-12-24"
     }
   ],
-  "last_video_id": "6ixRNTn87Oo",
+  "last_video_id": "9FVa2Lxizqg",
   "used_clips": [
     215259,
     21118,
@@ -260,6 +270,12 @@
     176024,
     152174,
     314643,
-    5194
+    5194,
+    94581,
+    178049,
+    181977,
+    73847,
+    201290,
+    139433
   ]
 }
