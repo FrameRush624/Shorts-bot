@@ -1,0 +1,57 @@
+name: Nature's Hidden Battles (manual test only)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: nature-hidden-battles-publisher
+  cancel-in-progress: false
+
+jobs:
+  produce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+          cache: pip
+      - name: Install dependencies
+        run: |
+          sudo apt-get update -y
+          sudo apt-get install -y ffmpeg fonts-dejavu-core
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+      - name: Generate video (upload disabled)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+          YT_CLIENT_ID: ${{ secrets.NHB_YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.NHB_YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.NHB_YT_REFRESH_TOKEN }}
+          UPLOAD: '0'
+          PYTHONUNBUFFERED: '1'
+        run: python nature_bot.py
+      - name: Upload generated video for review
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: natures-hidden-battles-preview
+          path: work/natures_hidden_battles/final.mp4
+          if-no-files-found: ignore
+          retention-days: 3
+      - name: Save only NHB channel state
+        if: always()
+        run: |
+          git config user.name 'nature-hidden-battles-bot'
+          git config user.email 'bot@users.noreply.github.com'
+          git add channels/natures_hidden_battles/state.json
+          git diff --cached --quiet || git commit -m "Update NHB state"
+          git pull --rebase || true
+          git push || true
