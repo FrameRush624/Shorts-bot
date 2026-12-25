@@ -1,5 +1,5 @@
 {
-  "episode": 28,
+  "episode": 29,
   "history": [
     {
       "ep": 1,
@@ -237,9 +237,19 @@
       "hook": "Kedilerin miyavlamak yerine arılar gibi vızıldadığını hayal edin.",
       "mood": "curious",
       "published_at": "2026-12-24"
+    },
+    {
+      "ep": 29,
+      "video_id": "3iB-Qzw-S6E",
+      "title": "Ya İnsanlar Su Altında Nefes Alabilseydi?",
+      "summary": "İnsanların solungaçlara sahip olduğu ve okyanus tabanında medeniyet kurduğu bir geleceğin analizi.",
+      "category": "İnsanlığın geleceği ve insan vücudu",
+      "hook": "İnsanlar solungaçlara sahip olsaydı, kıtalar sadece birer tatil beldesine dönüşürdü.",
+      "mood": "wonder",
+      "published_at": "2026-12-25"
     }
   ],
-  "last_video_id": "9FVa2Lxizqg",
+  "last_video_id": "3iB-Qzw-S6E",
   "used_clips": [
     215259,
     21118,
@@ -276,6 +286,12 @@
     181977,
     73847,
     201290,
-    139433
+    139433,
+    143567,
+    296958,
+    53902,
+    1080,
+    63560,
+    61706
   ]
 }
