@@ -1,5 +1,5 @@
 {
-  "episode": 30,
+  "episode": 31,
   "history": [
     {
       "ep": 1,
@@ -257,9 +257,19 @@
       "hook": "Ya eviniz her sabah sizinle uyanıp nefes almasaydı?",
       "mood": "mysterious",
       "published_at": "2026-12-25"
+    },
+    {
+      "ep": 31,
+      "video_id": "mczfmgR2Wz4",
+      "title": "Ya Balinalar Karada Yaşasaydı?",
+      "summary": "Okyanusların devasa canlıları olan balinaların karada yaşamaya başladığı alternatif bir evrim senaryosunu inceliyoruz.",
+      "category": "Hayvanlar ve hayvanların olası evrimi",
+      "hook": "Ya balinalar karada yaşasaydı?",
+      "mood": "curious",
+      "published_at": "2026-12-25"
     }
   ],
-  "last_video_id": "Q30QlWblURU",
+  "last_video_id": "mczfmgR2Wz4",
   "used_clips": [
     215259,
     21118,
@@ -308,6 +318,12 @@
     19627,
     1532,
     164909,
-    214855
+    214855,
+    244188,
+    382582,
+    85006,
+    21116,
+    108306,
+    21782
   ]
 }
