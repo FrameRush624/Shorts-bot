@@ -1,5 +1,5 @@
 {
-  "episode": 29,
+  "episode": 30,
   "history": [
     {
       "ep": 1,
@@ -247,9 +247,19 @@
       "hook": "İnsanlar solungaçlara sahip olsaydı, kıtalar sadece birer tatil beldesine dönüşürdü.",
       "mood": "wonder",
       "published_at": "2026-12-25"
+    },
+    {
+      "ep": 30,
+      "video_id": "Q30QlWblURU",
+      "title": "Ya Binalar Canlı Olsaydı?",
+      "summary": "Binaların canlı ve organik organizmalara dönüştüğü alternatif bir gelecekte mimari ve insan yaşamının nasıl değişeceğini inceliyoruz.",
+      "category": "Gelecek dünyası ve şehirler",
+      "hook": "Ya eviniz her sabah sizinle uyanıp nefes almasaydı?",
+      "mood": "mysterious",
+      "published_at": "2026-12-25"
     }
   ],
-  "last_video_id": "3iB-Qzw-S6E",
+  "last_video_id": "Q30QlWblURU",
   "used_clips": [
     215259,
     21118,
@@ -292,6 +302,12 @@
     53902,
     1080,
     63560,
-    61706
+    61706,
+    123938,
+    125255,
+    19627,
+    1532,
+    164909,
+    214855
   ]
 }
