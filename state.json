@@ -1,5 +1,5 @@
 {
-  "episode": 34,
+  "episode": 35,
   "history": [
     {
       "ep": 1,
@@ -297,9 +297,19 @@
       "hook": "Atmosferdeki oksijen oranı bir anda iki katına çıkarsa ne olurdu?",
       "mood": "tense",
       "published_at": "2026-12-26"
+    },
+    {
+      "ep": 35,
+      "video_id": "yhWPU-1UZHs",
+      "title": "Ya Yapay Zeka Duyguları Hissetmeye Başlasaydı?",
+      "summary": "Yapay zekanın gerçek duygulara sahip olması durumunda insanlık ve makineler arasındaki ilişkinin nasıl değişeceğini inceliyoruz.",
+      "category": "Bilim ve geleceğin teknolojileri",
+      "hook": "Yapay zeka aniden gerçek bir acı ve sevinç hissetmeye başlasaydı ne olurdu?",
+      "mood": "curious",
+      "published_at": "2026-12-26"
     }
   ],
-  "last_video_id": "5PwPsLj6Mtw",
+  "last_video_id": "yhWPU-1UZHs",
   "used_clips": [
     215259,
     21118,
@@ -372,6 +382,12 @@
     306,
     34972,
     26799,
-    152183
+    152183,
+    212818,
+    847,
+    171,
+    4360,
+    82667,
+    142370
   ]
 }
