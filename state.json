@@ -1,5 +1,5 @@
 {
-  "episode": 33,
+  "episode": 34,
   "history": [
     {
       "ep": 1,
@@ -287,9 +287,19 @@
       "hook": "Pusulanın ibresi bir anda tam tersini gösterseydi ne olurdu?",
       "mood": "tense",
       "published_at": "2026-12-26"
+    },
+    {
+      "ep": 34,
+      "video_id": "5PwPsLj6Mtw",
+      "title": "Ya Dünya'nın Oksijeni İki Katına Çıksaydı?",
+      "summary": "Dünyadaki oksijen oranının iki katına çıkmasının doğa, böcekler ve insan sağlığı üzerindeki çarpıcı etkileri.",
+      "category": "Doğa, iklim ve gezegen senaryoları",
+      "hook": "Atmosferdeki oksijen oranı bir anda iki katına çıkarsa ne olurdu?",
+      "mood": "tense",
+      "published_at": "2026-12-26"
     }
   ],
-  "last_video_id": "a5nveztoICA",
+  "last_video_id": "5PwPsLj6Mtw",
   "used_clips": [
     215259,
     21118,
@@ -356,6 +366,12 @@
     37713,
     49671,
     3134,
-    9573
+    9573,
+    276853,
+    211056,
+    306,
+    34972,
+    26799,
+    152183
   ]
 }
