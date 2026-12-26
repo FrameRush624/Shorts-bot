@@ -5,12 +5,18 @@
    "topic": "İstanbul Surları Aşılmasaydı: Osmanlı'nın Alamadığı Şehir",
    "video_id": "xspuC--t08U",
    "date": "2026-12-23"
+  },
+  {
+   "title": "Fatih Sultan Mehmet'in Gemileri Nasıl Karadan Yürüdü",
+   "topic": "Fatih Sultan Mehmet'in Denizden Yürüttüğü Gemiler Gerçekte Nasıl Taşındı?",
+   "video_id": "C_8dR98gjWI",
+   "date": "2026-12-26"
   }
  ],
  "calendar": [
-  "Fatih Sultan Mehmet'in Denizden Yürüttüğü Gemiler Gerçekte Nasıl Taşındı?",
-  "İstanbul'un Fethinden Sonra Bulunan Kayıp Bizans Hazineleri Nereye Gitti?",
-  "Osmanlı Donanması Haliç'e İndirilemeseydi Savaş Nasıl Biterdi?"
+  "Ulubatlı Hasan Gerçekte Var Mıydı? İstanbul Fethinin Efsaneleri",
+  "Bizans'ın Mega Savunma Silahı: Grejuva Ateşi Nasıl Yapılırdı?",
+  "Fatih Sultan Mehmet 1481'de Zehirlenmeseydi Roma Alınabilir miydi?"
  ],
  "used": {
   "clips": [
@@ -48,7 +54,38 @@
    4871,
    44448,
    111101,
-   312303
+   312303,
+   120684,
+   86343,
+   185273,
+   217072,
+   217096,
+   348909,
+   229512,
+   203449,
+   240502,
+   212404,
+   29981,
+   6815,
+   358290,
+   30087,
+   98428,
+   40154,
+   3068,
+   292618,
+   172813,
+   190489,
+   284254,
+   224750,
+   138039,
+   221548,
+   185092,
+   215181,
+   358815,
+   31956,
+   136740,
+   190332,
+   130073
   ],
   "images": [
    150773934,
@@ -56,7 +93,12 @@
    19449763,
    18839112,
    33429556,
-   1277120
+   1277120,
+   2208722,
+   78164297,
+   11659807,
+   7753781,
+   30831547
   ]
  }
 }
