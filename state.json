@@ -1,5 +1,5 @@
 {
-  "episode": 32,
+  "episode": 33,
   "history": [
     {
       "ep": 1,
@@ -277,9 +277,19 @@
       "hook": "Dünya bir anda siyah-beyaz bir filme dönüşseydi ne olurdu?",
       "mood": "wonder",
       "published_at": "2026-12-26"
+    },
+    {
+      "ep": 33,
+      "video_id": "a5nveztoICA",
+      "title": "Ya Dünya'nın Manyetik Alanı Bir Anda Tersine Dönseydi?",
+      "summary": "Dünya'nın manyetik alanının ani tersine dönmesinin teknoloji, doğa ve insan yaşamı üzerindeki etkilerini inceliyoruz.",
+      "category": "Bilim ve geleceğin teknolojileri",
+      "hook": "Pusulanın ibresi bir anda tam tersini gösterseydi ne olurdu?",
+      "mood": "tense",
+      "published_at": "2026-12-26"
     }
   ],
-  "last_video_id": "-aIkay9lQZg",
+  "last_video_id": "a5nveztoICA",
   "used_clips": [
     215259,
     21118,
@@ -340,6 +350,12 @@
     175528,
     180386,
     44645,
-    78993
+    78993,
+    111280,
+    315602,
+    37713,
+    49671,
+    3134,
+    9573
   ]
 }
