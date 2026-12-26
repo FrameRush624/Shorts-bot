@@ -1,5 +1,5 @@
 {
-  "episode": 31,
+  "episode": 32,
   "history": [
     {
       "ep": 1,
@@ -267,9 +267,19 @@
       "hook": "Ya balinalar karada yaşasaydı?",
       "mood": "curious",
       "published_at": "2026-12-25"
+    },
+    {
+      "ep": 32,
+      "video_id": "-aIkay9lQZg",
+      "title": "Ya Dünya'da Renkler Hiç Olmasaydı?",
+      "summary": "Renklerin dünyadan tamamen silindiği, siyah-beyaz bir gerçekliğin insan yaşamı ve doğa üzerindeki etkilerini inceleyen bir senaryo.",
+      "category": "Alternatif tarih ve ya şöyle olsaydı senaryoları",
+      "hook": "Dünya bir anda siyah-beyaz bir filme dönüşseydi ne olurdu?",
+      "mood": "wonder",
+      "published_at": "2026-12-26"
     }
   ],
-  "last_video_id": "mczfmgR2Wz4",
+  "last_video_id": "-aIkay9lQZg",
   "used_clips": [
     215259,
     21118,
@@ -324,6 +334,12 @@
     85006,
     21116,
     108306,
-    21782
+    21782,
+    127124,
+    140111,
+    175528,
+    180386,
+    44645,
+    78993
   ]
 }
