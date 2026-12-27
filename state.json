@@ -1,5 +1,5 @@
 {
-  "episode": 38,
+  "episode": 39,
   "history": [
     {
       "ep": 1,
@@ -337,9 +337,19 @@
       "hook": "Dünya şu an aniden dönmeyi bıraksaydı, ekvatordaki her şey saatte bin altı yüz kilometre hızla doğuya fırlar ve anında yok olurdu!",
       "mood": "tense",
       "published_at": "2026-12-27"
+    },
+    {
+      "ep": 39,
+      "video_id": "Emj8PNynex0",
+      "title": "Ya İnsanların Derisi Şeffaf Olsaydı?",
+      "summary": "İnsan derisinin şeffaf olması durumunda yaşanacak biyolojik değişimler ve toplumsal etkiler üzerine bir analiz.",
+      "category": "İnsanlığın geleceği ve insan vücudu",
+      "hook": "Eğer insan derisi tamamen şeffaf olsaydı, biyolojik bir sırrımız kalmazdı.",
+      "mood": "curious",
+      "published_at": "2026-12-27"
     }
   ],
-  "last_video_id": "DuqZmyrAr3Q",
+  "last_video_id": "Emj8PNynex0",
   "used_clips": [
     215259,
     21118,
@@ -436,6 +446,12 @@
     169443,
     94821,
     329286,
-    384849
+    384849,
+    233037,
+    4058,
+    4169,
+    349638,
+    2172,
+    160975
   ]
 }
