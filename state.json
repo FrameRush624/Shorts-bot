@@ -1,5 +1,5 @@
 {
-  "episode": 39,
+  "episode": 40,
   "history": [
     {
       "ep": 1,
@@ -347,9 +347,19 @@
       "hook": "Eğer insan derisi tamamen şeffaf olsaydı, biyolojik bir sırrımız kalmazdı.",
       "mood": "curious",
       "published_at": "2026-12-27"
+    },
+    {
+      "ep": 40,
+      "video_id": "c0vHh-h6xuk",
+      "title": "Ya Bulutlar Dijital Veriden Olsaydı?",
+      "summary": "Bulutların dijital verilerden oluştuğu ve gökyüzünde bilgi akışının göründüğü alternatif bir gelecekte yaşanacak mahremiyet ve teknoloji değişimleri.",
+      "category": "Bilim ve geleceğin teknolojileri",
+      "hook": "Ya bulutlar dijital veriden oluşsaydı?",
+      "mood": "curious",
+      "published_at": "2026-12-27"
     }
   ],
-  "last_video_id": "Emj8PNynex0",
+  "last_video_id": "c0vHh-h6xuk",
   "used_clips": [
     215259,
     21118,
@@ -452,6 +462,12 @@
     4169,
     349638,
     2172,
-    160975
+    160975,
+    9153,
+    150883,
+    197314,
+    166697,
+    16160,
+    63241
   ]
 }
