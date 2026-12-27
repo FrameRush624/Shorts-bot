@@ -1,5 +1,5 @@
 {
-  "episode": 36,
+  "episode": 37,
   "history": [
     {
       "ep": 1,
@@ -317,9 +317,19 @@
       "hook": "Tüm dijital arşivlerin ve internetin bir anda tamamen sıfırlandığını hayal edin.",
       "mood": "tense",
       "published_at": "2026-12-26"
+    },
+    {
+      "ep": 37,
+      "video_id": "qVnyu3m4kN8",
+      "title": "Ya Karıncalar Dünyayı Ele Geçirseydi?",
+      "summary": "Karıncaların insan boyutuna ulaştığı alternatif bir dünyada medeniyetin ve ekosistemin çöküş senaryosu.",
+      "category": "Hayvanlar ve hayvanların olası evrimi",
+      "hook": "Ya karıncalar insan boyutunda olsaydı?",
+      "mood": "tense",
+      "published_at": "2026-12-27"
     }
   ],
-  "last_video_id": "XoVR6VH5r6k",
+  "last_video_id": "qVnyu3m4kN8",
   "used_clips": [
     215259,
     21118,
@@ -404,6 +414,12 @@
     9490,
     207982,
     32975,
-    267745
+    267745,
+    85671,
+    1044,
+    57993,
+    45341,
+    20263,
+    223459
   ]
 }
