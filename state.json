@@ -1,5 +1,5 @@
 {
-  "episode": 41,
+  "episode": 42,
   "history": [
     {
       "ep": 1,
@@ -367,9 +367,19 @@
       "hook": "Yerçekimi anlık bir sapma yaşasaydı, dev şelaleler saniyeler içinde gökyüzüne doğru akmaya başlardı.",
       "mood": "curious",
       "published_at": "2026-12-27"
+    },
+    {
+      "ep": 42,
+      "video_id": "lFz0hOISeyU",
+      "title": "Ya İnsanların Ses Telleri Olsaydı?",
+      "summary": "İnsanların konuşmak yerine müzik notalarıyla iletişim kurduğu, melodilerin kelimelerin yerini aldığı bir dünya senaryosu.",
+      "category": "İnsanlığın geleceği ve insan vücudu",
+      "hook": "İnsanların konuşmak yerine sadece müzik notalarıyla iletişim kurduğunu hayal edin.",
+      "mood": "wonder",
+      "published_at": "2026-12-27"
     }
   ],
-  "last_video_id": "rE2l_0-lvgE",
+  "last_video_id": "lFz0hOISeyU",
   "used_clips": [
     215259,
     21118,
@@ -484,6 +494,12 @@
     6847,
     192649,
     35427,
-    237672
+    237672,
+    119967,
+    134486,
+    3630,
+    13510,
+    225546,
+    11720
   ]
 }
