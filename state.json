@@ -1,5 +1,5 @@
 {
-  "episode": 37,
+  "episode": 38,
   "history": [
     {
       "ep": 1,
@@ -327,9 +327,19 @@
       "hook": "Ya karıncalar insan boyutunda olsaydı?",
       "mood": "tense",
       "published_at": "2026-12-27"
+    },
+    {
+      "ep": 38,
+      "video_id": "DuqZmyrAr3Q",
+      "title": "Ya Dünya Bir Anda Dönmeyi Bıraksaydı?",
+      "summary": "Dünya'nın dönüşünün bir anda durması halinde ortaya çıkacak süpersonik rüzgarların, okyanus göçlerinin ve aşırı iklim kutuplaşmasının bilimsel senaryosu.",
+      "category": "Doğa, iklim ve gezegen senaryoları",
+      "hook": "Dünya şu an aniden dönmeyi bıraksaydı, ekvatordaki her şey saatte bin altı yüz kilometre hızla doğuya fırlar ve anında yok olurdu!",
+      "mood": "tense",
+      "published_at": "2026-12-27"
     }
   ],
-  "last_video_id": "qVnyu3m4kN8",
+  "last_video_id": "DuqZmyrAr3Q",
   "used_clips": [
     215259,
     21118,
@@ -420,6 +430,12 @@
     57993,
     45341,
     20263,
-    223459
+    223459,
+    48597,
+    345020,
+    169443,
+    94821,
+    329286,
+    384849
   ]
 }
