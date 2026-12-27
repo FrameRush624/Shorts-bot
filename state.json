@@ -1,5 +1,5 @@
 {
-  "episode": 40,
+  "episode": 41,
   "history": [
     {
       "ep": 1,
@@ -357,9 +357,19 @@
       "hook": "Ya bulutlar dijital veriden oluşsaydı?",
       "mood": "curious",
       "published_at": "2026-12-27"
+    },
+    {
+      "ep": 41,
+      "video_id": "rE2l_0-lvgE",
+      "title": "Ya Tüm Şelaleler Yukarı Akmaya Başlasaydı?",
+      "summary": "Yerçekiminin tersine dönmesiyle şelalelerin yukarı akmaya başlaması ve küresel ekosistemi çökertmesi.",
+      "category": "Doğa, iklim ve gezegen senaryoları",
+      "hook": "Yerçekimi anlık bir sapma yaşasaydı, dev şelaleler saniyeler içinde gökyüzüne doğru akmaya başlardı.",
+      "mood": "curious",
+      "published_at": "2026-12-27"
     }
   ],
-  "last_video_id": "c0vHh-h6xuk",
+  "last_video_id": "rE2l_0-lvgE",
   "used_clips": [
     215259,
     21118,
@@ -468,6 +478,12 @@
     197314,
     166697,
     16160,
-    63241
+    63241,
+    271161,
+    127740,
+    6847,
+    192649,
+    35427,
+    237672
   ]
 }
