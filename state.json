@@ -1,5 +1,5 @@
 {
-  "episode": 45,
+  "episode": 46,
   "history": [
     {
       "ep": 1,
@@ -407,9 +407,19 @@
       "hook": "Ay, Dünya'ya bir anda çarpmadan çok yakın bir yörüngeye yerleşseydi ne olurdu?",
       "mood": "tense",
       "published_at": "2026-12-28"
+    },
+    {
+      "ep": 46,
+      "video_id": "wrERSbGPOXg",
+      "title": "Ya Hayvanlar Konuşabilseydi?",
+      "summary": "Hayvanların insan dilini konuşabildiği bir dünyada, insan-doğa ilişkisinin ve beslenme alışkanlıklarının nasıl kökten değişeceğini inceliyoruz.",
+      "category": "Hayvanlar ve hayvanların olası evrimi",
+      "hook": "Evinizdeki kedi veya sokaktaki bir kuş size doğrudan fikrini söyleseydi ne yapardınız?",
+      "mood": "curious",
+      "published_at": "2026-12-28"
     }
   ],
-  "last_video_id": "RlRs75wW_gY",
+  "last_video_id": "wrERSbGPOXg",
   "used_clips": [
     215259,
     21118,
@@ -548,6 +558,12 @@
     258568,
     234930,
     121702,
-    43209
+    43209,
+    157363,
+    122021,
+    229521,
+    9356,
+    41820,
+    203252
   ]
 }
