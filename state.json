@@ -1,5 +1,5 @@
 {
-  "episode": 42,
+  "episode": 43,
   "history": [
     {
       "ep": 1,
@@ -377,9 +377,19 @@
       "hook": "İnsanların konuşmak yerine sadece müzik notalarıyla iletişim kurduğunu hayal edin.",
       "mood": "wonder",
       "published_at": "2026-12-27"
+    },
+    {
+      "ep": 43,
+      "video_id": "nN938CA0Vag",
+      "title": "Ya Binalar Hareket Etseydi?",
+      "summary": "Binaların ve şehir yapıların bacaklara sahip olup sürekli hareket ettiği alternatif bir gelecek senaryosu.",
+      "category": "Gelecek dünyası ve şehirler",
+      "hook": "Sabah uyandığınızda evinizin başka bir sokağa yürüdüğünü fark etseydiniz ne olurdu?",
+      "mood": "curious",
+      "published_at": "2026-12-28"
     }
   ],
-  "last_video_id": "lFz0hOISeyU",
+  "last_video_id": "nN938CA0Vag",
   "used_clips": [
     215259,
     21118,
@@ -500,6 +510,12 @@
     3630,
     13510,
     225546,
-    11720
+    11720,
+    265261,
+    91744,
+    5179,
+    151816,
+    133890,
+    4006
   ]
 }
