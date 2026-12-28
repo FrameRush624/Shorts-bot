@@ -1,5 +1,5 @@
 {
-  "episode": 43,
+  "episode": 44,
   "history": [
     {
       "ep": 1,
@@ -387,9 +387,19 @@
       "hook": "Sabah uyandığınızda evinizin başka bir sokağa yürüdüğünü fark etseydiniz ne olurdu?",
       "mood": "curious",
       "published_at": "2026-12-28"
+    },
+    {
+      "ep": 44,
+      "video_id": "1oBkgAZFzFs",
+      "title": "Ya İnsanların Vücut Isısı Değişseydi?",
+      "summary": "İnsan vücudunun dış sıcaklığa göre adapte olan bir termostata sahip olduğu alternatif bir gerçekliği inceliyoruz.",
+      "category": "İnsanlığın geleceği ve insan vücudu",
+      "hook": "Eğer vücut ısımız bir anda dış ortama göre otomatik ayarlansaydı, kışlık kıyafetlere ve ısıtma sistemlerine veda ederdik.",
+      "mood": "wonder",
+      "published_at": "2026-12-28"
     }
   ],
-  "last_video_id": "nN938CA0Vag",
+  "last_video_id": "1oBkgAZFzFs",
   "used_clips": [
     215259,
     21118,
@@ -516,6 +526,12 @@
     5179,
     151816,
     133890,
-    4006
+    4006,
+    144009,
+    253998,
+    178472,
+    3625,
+    330028,
+    206272
   ]
 }
