@@ -1,5 +1,5 @@
 {
-  "episode": 50,
+  "episode": 51,
   "history": [
     {
       "ep": 1,
@@ -457,9 +457,19 @@
       "hook": "Büyük Okyanus'un bir anda tamamen buzla kaplandığını hayal edin.",
       "mood": "tense",
       "published_at": "2026-12-29"
+    },
+    {
+      "ep": 51,
+      "video_id": "p8Tw7egEN4M",
+      "title": "Ya Tüm Küresel Saatler Bir Anda Dursaydı?",
+      "summary": "Dünyadaki tüm saatlerin aynı anda durmasıyla modern medeniyetin zaman algısını kaybetmesi ve yaşanan küresel kaosu inceliyoruz.",
+      "category": "Bilim ve geleceğin teknolojileri",
+      "hook": "Zamanı ölçen tüm saatler aynı saniyede dursaydı ne olurdu?",
+      "mood": "curious",
+      "published_at": "2026-12-29"
     }
   ],
-  "last_video_id": "fmQ36Eu5Br4",
+  "last_video_id": "p8Tw7egEN4M",
   "used_clips": [
     215259,
     21118,
@@ -628,6 +638,12 @@
     192576,
     128663,
     169981,
-    232050
+    232050,
+    7416,
+    21985,
+    267359,
+    31777,
+    179481,
+    85432
   ]
 }
