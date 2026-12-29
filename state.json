@@ -1,5 +1,5 @@
 {
-  "episode": 49,
+  "episode": 50,
   "history": [
     {
       "ep": 1,
@@ -447,9 +447,19 @@
       "hook": "Ya köpekler insan gibi konuşabilseydi?",
       "mood": "curious",
       "published_at": "2026-12-29"
+    },
+    {
+      "ep": 50,
+      "video_id": "fmQ36Eu5Br4",
+      "title": "Ya Büyük Okyanus Tamamen Donmasaydı?",
+      "summary": "Büyük Okyanus'un tamamen buz tutmasıyla küresel iklimin çöktüğü ve insanlığın yer altı kaynaklarına sığındığı alternatif bir dünya senaryosu.",
+      "category": "Alternatif tarih ve ya şöyle olsaydı senaryoları",
+      "hook": "Büyük Okyanus'un bir anda tamamen buzla kaplandığını hayal edin.",
+      "mood": "tense",
+      "published_at": "2026-12-29"
     }
   ],
-  "last_video_id": "OQ5bchM_YpM",
+  "last_video_id": "fmQ36Eu5Br4",
   "used_clips": [
     215259,
     21118,
@@ -612,6 +622,12 @@
     1643,
     168345,
     202576,
-    237987
+    237987,
+    112643,
+    197281,
+    192576,
+    128663,
+    169981,
+    232050
   ]
 }
