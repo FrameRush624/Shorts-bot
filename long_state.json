@@ -23,12 +23,18 @@
    "topic": "Fatih Sultan Mehmet'in Zehirlenme Gizemi: Kim Öldürdü?",
    "video_id": "TqkGAejQWVQ",
    "date": "2026-12-28"
+  },
+  {
+   "title": "Cem Sultan: Bir Şehzadenin Avrupa Sürgünü",
+   "topic": "Cem Sultan Vakası: Bir Şehzadenin Avrupa Sürgünü",
+   "video_id": "0am0RBqvBDU",
+   "date": "2026-12-29"
   }
  ],
  "calendar": [
-  "Cem Sultan Vakası: Bir Şehzadenin Avrupa Sürgünü",
-  "Fatih'in Yarım Kalan İtalyan Seferi: Roma Fetholunsaydı Ne Olurdu?",
-  "II. Bayezid Dönemi: Osmanlı'nın Duraklama mı Yoksa Toparlanma mı Dönemi?"
+  "Cem Sultan Olayı Yaşanmasaydı: Osmanlı'nın Haçlı Seferi Kabusu",
+  "II. Bayezid'in Taht Mücadelesi ve Kardeş Kavgası",
+  "Osmanlı Hanedanında Sürgünler ve Rehineler"
  ],
  "used": {
   "clips": [
@@ -160,7 +166,38 @@
    99429,
    109773,
    95608,
-   14924
+   14924,
+   197427,
+   45157,
+   8413,
+   137663,
+   107240,
+   175876,
+   84800,
+   185803,
+   131904,
+   180530,
+   45018,
+   33241,
+   13678,
+   214946,
+   59267,
+   110159,
+   133993,
+   190885,
+   305362,
+   48420,
+   138115,
+   130071,
+   30090,
+   329307,
+   171682,
+   389498,
+   175887,
+   197525,
+   131576,
+   140963,
+   34404
   ],
   "images": [
    150773934,
@@ -180,7 +217,13 @@
    195598283,
    194175059,
    134877104,
-   29656974
+   29656974,
+   147845,
+   69705548,
+   56790513,
+   480711,
+   4499578,
+   162916795
   ]
  }
 }
