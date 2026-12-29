@@ -1,5 +1,5 @@
 {
-  "episode": 48,
+  "episode": 49,
   "history": [
     {
       "ep": 1,
@@ -437,9 +437,19 @@
       "hook": "Ya tüm yollar asfalt yerine saf ışıktan olsaydı?",
       "mood": "wonder",
       "published_at": "2026-12-29"
+    },
+    {
+      "ep": 49,
+      "video_id": "OQ5bchM_YpM",
+      "title": "Ya Köpekler İnsan Gibi Konuşabilseydi?",
+      "summary": "Köpeklerin insan diliyle konuşmaya başladığı alternatif bir dünyada dostlukların ve toplumsal yaşamın dönüşümü.",
+      "category": "Hayvanlar ve hayvanların olası evrimi",
+      "hook": "Ya köpekler insan gibi konuşabilseydi?",
+      "mood": "curious",
+      "published_at": "2026-12-29"
     }
   ],
-  "last_video_id": "7Wf--SYhAMo",
+  "last_video_id": "OQ5bchM_YpM",
   "used_clips": [
     215259,
     21118,
@@ -596,6 +606,12 @@
     149878,
     63967,
     168811,
-    31569
+    31569,
+    22946,
+    168104,
+    1643,
+    168345,
+    202576,
+    237987
   ]
 }
