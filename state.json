@@ -1,5 +1,5 @@
 {
-  "episode": 47,
+  "episode": 48,
   "history": [
     {
       "ep": 1,
@@ -427,9 +427,19 @@
       "hook": "Ya tüm şehirler dev tekerlekler üzerinde kurulsaydı?",
       "mood": "curious",
       "published_at": "2026-12-28"
+    },
+    {
+      "ep": 48,
+      "video_id": "7Wf--SYhAMo",
+      "title": "Ya Tüm Yollar Işıktan Olsaydı?",
+      "summary": "Asfalt yolların yerine saf ışıktan oluşan enerji koridorlarının kullanıldığı bir gelecekte ulaşım ve şehir yaşamının dönüşümü.",
+      "category": "Gelecek dünyası ve şehirler",
+      "hook": "Ya tüm yollar asfalt yerine saf ışıktan olsaydı?",
+      "mood": "wonder",
+      "published_at": "2026-12-29"
     }
   ],
-  "last_video_id": "W_oL0x86yAY",
+  "last_video_id": "7Wf--SYhAMo",
   "used_clips": [
     215259,
     21118,
@@ -580,6 +590,12 @@
     370702,
     16224,
     33569,
-    119242
+    119242,
+    12128,
+    264525,
+    149878,
+    63967,
+    168811,
+    31569
   ]
 }
