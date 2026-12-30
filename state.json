@@ -1,5 +1,5 @@
 {
-  "episode": 51,
+  "episode": 52,
   "history": [
     {
       "ep": 1,
@@ -467,9 +467,19 @@
       "hook": "Zamanı ölçen tüm saatler aynı saniyede dursaydı ne olurdu?",
       "mood": "curious",
       "published_at": "2026-12-29"
+    },
+    {
+      "ep": 52,
+      "video_id": "O-lud2RxzUc",
+      "title": "Ya İnsanların Düşünceleri Görünür Olsaydı?",
+      "summary": "İnsanların tüm düşüncelerinin dışarıdan görülebildiği bir dünyada, sosyal ilişkilerin ve mahremiyetin uğrayacağı köklü değişimleri inceliyoruz.",
+      "category": "İnsanlığın geleceği ve insan vücudu",
+      "hook": "Zihninizden geçen her düşünce, başınızın üzerinde neon bir tabela gibi parlasaydı ne yapardınız?",
+      "mood": "curious",
+      "published_at": "2026-12-30"
     }
   ],
-  "last_video_id": "p8Tw7egEN4M",
+  "last_video_id": "O-lud2RxzUc",
   "used_clips": [
     215259,
     21118,
@@ -644,6 +654,12 @@
     267359,
     31777,
     179481,
-    85432
+    85432,
+    85005,
+    23796,
+    61299,
+    233178,
+    260163,
+    397
   ]
 }
