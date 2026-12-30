@@ -1,5 +1,5 @@
 {
-  "episode": 54,
+  "episode": 55,
   "history": [
     {
       "ep": 1,
@@ -497,9 +497,19 @@
       "hook": "Ya tüm örümcekler bir anda bir insan boyutuna ulaşsaydı?",
       "mood": "tense",
       "published_at": "2026-12-30"
+    },
+    {
+      "ep": 55,
+      "video_id": "Fwu9rDboG34",
+      "title": "Ya Denizler Süt Olsaydı?",
+      "summary": "Bütün okyanusların aniden süte dönüşmesi durumunda ekosistemin çökeceği ve dünyada yaşanacak kimyasal ve fiziksel değişimler.",
+      "category": "Hayvanlar ve hayvanların olası evrimi",
+      "hook": "Bütün okyanuslar bir anda süte dönüşseydi ne olurdu?",
+      "mood": "curious",
+      "published_at": "2026-12-30"
     }
   ],
-  "last_video_id": "GsYjL0CvEFw",
+  "last_video_id": "Fwu9rDboG34",
   "used_clips": [
     215259,
     21118,
@@ -692,6 +702,12 @@
     45985,
     166393,
     45454,
-    30791
+    30791,
+    361729,
+    209423,
+    13704,
+    33578,
+    353078,
+    2118
   ]
 }
