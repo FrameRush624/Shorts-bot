@@ -1,5 +1,5 @@
 {
-  "episode": 53,
+  "episode": 54,
   "history": [
     {
       "ep": 1,
@@ -487,9 +487,19 @@
       "hook": "Gökyüzüne baktığınızda parlak bir kemer görseydiniz, geceler asla tamamen kararmazdı.",
       "mood": "wonder",
       "published_at": "2026-12-30"
+    },
+    {
+      "ep": 54,
+      "video_id": "GsYjL0CvEFw",
+      "title": "Ya Örümcekler Dev Olsaydı?",
+      "summary": "Örümceklerin insan boyutuna ulaştığı alternatif bir dünyada doğanın ve insanlığın karşılaşacağı fiziksel değişimler.",
+      "category": "Hayvanlar ve hayvanların olası evrimi",
+      "hook": "Ya tüm örümcekler bir anda bir insan boyutuna ulaşsaydı?",
+      "mood": "tense",
+      "published_at": "2026-12-30"
     }
   ],
-  "last_video_id": "MIH_P5lXYpk",
+  "last_video_id": "GsYjL0CvEFw",
   "used_clips": [
     215259,
     21118,
@@ -676,6 +686,12 @@
     279227,
     30151,
     2611,
-    146143
+    146143,
+    110957,
+    223170,
+    45985,
+    166393,
+    45454,
+    30791
   ]
 }
