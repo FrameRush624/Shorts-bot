@@ -1,5 +1,5 @@
 {
-  "episode": 52,
+  "episode": 53,
   "history": [
     {
       "ep": 1,
@@ -477,9 +477,19 @@
       "hook": "Zihninizden geçen her düşünce, başınızın üzerinde neon bir tabela gibi parlasaydı ne yapardınız?",
       "mood": "curious",
       "published_at": "2026-12-30"
+    },
+    {
+      "ep": 53,
+      "video_id": "MIH_P5lXYpk",
+      "title": "Ya Dünya'nın Satürn Gibi Halkaları Olsaydı?",
+      "summary": "Dünya'nın Satürn gibi halkaları olsaydı gökyüzü sürekli aydınlık kalır, devasa gölgeler iklimi dondurur ve uydu iletişimi imkânsızlaşırdı.",
+      "category": "Doğa, iklim ve gezegen senaryoları",
+      "hook": "Gökyüzüne baktığınızda parlak bir kemer görseydiniz, geceler asla tamamen kararmazdı.",
+      "mood": "wonder",
+      "published_at": "2026-12-30"
     }
   ],
-  "last_video_id": "O-lud2RxzUc",
+  "last_video_id": "MIH_P5lXYpk",
   "used_clips": [
     215259,
     21118,
@@ -660,6 +670,12 @@
     61299,
     233178,
     260163,
-    397
+    397,
+    218740,
+    7093,
+    279227,
+    30151,
+    2611,
+    146143
   ]
 }
