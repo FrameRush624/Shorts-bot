@@ -29,12 +29,18 @@
    "topic": "Cem Sultan Vakası: Bir Şehzadenin Avrupa Sürgünü",
    "video_id": "0am0RBqvBDU",
    "date": "2026-12-29"
+  },
+  {
+   "title": "Cem Sultan Olayı Yaşanmasaydı: Osmanlı'nın Haçlı Seferi Kabusu",
+   "topic": "Cem Sultan Olayı Yaşanmasaydı: Osmanlı'nın Haçlı Seferi Kabusu",
+   "video_id": "mzRGYAdEL7I",
+   "date": "2026-12-31"
   }
  ],
  "calendar": [
-  "Cem Sultan Olayı Yaşanmasaydı: Osmanlı'nın Haçlı Seferi Kabusu",
-  "II. Bayezid'in Taht Mücadelesi ve Kardeş Kavgası",
-  "Osmanlı Hanedanında Sürgünler ve Rehineler"
+  "II. Bayezid Tahttan İndirilmesecekti: Trabzon'dan Gelen Fırtına Yavuz Sultan Selim",
+  "İstanbul Depremi 1509: Küçük Kıyamet Osmanlı'yı Yok Etseydi",
+  "Rodos Kuşatması Başarısız Olsaydı: Akdeniz'de Haçlı Hakimiyeti"
  ],
  "used": {
   "clips": [
@@ -197,7 +203,38 @@
    197525,
    131576,
    140963,
-   34404
+   34404,
+   5317,
+   138798,
+   34616,
+   131884,
+   70398,
+   349087,
+   365638,
+   166657,
+   143153,
+   62249,
+   217684,
+   180705,
+   360429,
+   29879,
+   53570,
+   236316,
+   237249,
+   107255,
+   10854,
+   13857,
+   174860,
+   159029,
+   85226,
+   110714,
+   173734,
+   28443,
+   184966,
+   197898,
+   22070,
+   173137,
+   124170
   ],
   "images": [
    150773934,
@@ -223,7 +260,11 @@
    56790513,
    480711,
    4499578,
-   162916795
+   162916795,
+   59161114,
+   91315381,
+   48897385,
+   27782488
   ]
  }
 }
