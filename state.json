@@ -1,5 +1,5 @@
 {
-  "episode": 56,
+  "episode": 57,
   "history": [
     {
       "ep": 1,
@@ -517,9 +517,19 @@
       "hook": "İnsanlar uyumayı bıraksaydı, ömrümüz bir anda iki katına çıkardı.",
       "mood": "curious",
       "published_at": "2026-12-31"
+    },
+    {
+      "ep": 57,
+      "video_id": "x77SzkoHpi4",
+      "title": "Ya Tüm Binalar Pamuk Gibi Olsaydı?",
+      "summary": "Tüm binaların pamuktan yapıldığı alternatif bir gelecekte şehirlerin esnek yapısını ve karşılaşılan absürt tehlikeleri inceliyoruz.",
+      "category": "Gelecek dünyası ve şehirler",
+      "hook": "Ya tüm binalar pamuk gibi yumuşak malzemelerden inşa edilseydi?",
+      "mood": "curious",
+      "published_at": "2026-12-31"
     }
   ],
-  "last_video_id": "MEtwphNbkSA",
+  "last_video_id": "x77SzkoHpi4",
   "used_clips": [
     215259,
     21118,
@@ -724,6 +734,12 @@
     145367,
     37422,
     6387,
-    73710
+    73710,
+    7128,
+    277066,
+    249279,
+    22592,
+    161060,
+    166588
   ]
 }
