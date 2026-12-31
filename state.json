@@ -1,5 +1,5 @@
 {
-  "episode": 55,
+  "episode": 56,
   "history": [
     {
       "ep": 1,
@@ -507,9 +507,19 @@
       "hook": "Bütün okyanuslar bir anda süte dönüşseydi ne olurdu?",
       "mood": "curious",
       "published_at": "2026-12-30"
+    },
+    {
+      "ep": 56,
+      "video_id": "MEtwphNbkSA",
+      "title": "Ya İnsanların Uykuya İhtiyacı Kalmasaydı?",
+      "summary": "Uyku ihtiyacının ortadan kalkmasının medeniyet üzerindeki zihinsel ve fiziksel etkilerinin analizi.",
+      "category": "İnsanlığın geleceği ve insan vücudu",
+      "hook": "İnsanlar uyumayı bıraksaydı, ömrümüz bir anda iki katına çıkardı.",
+      "mood": "curious",
+      "published_at": "2026-12-31"
     }
   ],
-  "last_video_id": "Fwu9rDboG34",
+  "last_video_id": "MEtwphNbkSA",
   "used_clips": [
     215259,
     21118,
@@ -708,6 +718,12 @@
     13704,
     33578,
     353078,
-    2118
+    2118,
+    729,
+    8503,
+    145367,
+    37422,
+    6387,
+    73710
   ]
 }
