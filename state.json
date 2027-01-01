@@ -1,5 +1,5 @@
 {
-  "episode": 58,
+  "episode": 59,
   "history": [
     {
       "ep": 1,
@@ -537,9 +537,19 @@
       "hook": "Ya tüm şehirler devasa cam kubbeler altında okyanus tabanına taşınsaydı?",
       "mood": "mysterious",
       "published_at": "2027-01-01"
+    },
+    {
+      "ep": 59,
+      "video_id": "SnUBgXLtBH8",
+      "title": "Ya Binalar Ağaç Gibi Kök Salsaydı?",
+      "summary": "Binaların bitkiler gibi kök salıp büyüdüğü alternatif bir dünyada mimarinin ve şehir yaşamının doğayla bütünleşmesini inceliyoruz.",
+      "category": "Gelecek dünyası ve şehirler",
+      "hook": "Ya binalar beton bloklar yerine toprak altından beslenen devasa ağaçlar gibi kök salsaydı?",
+      "mood": "wonder",
+      "published_at": "2027-01-01"
     }
   ],
-  "last_video_id": "bZnDFoQU49M",
+  "last_video_id": "SnUBgXLtBH8",
   "used_clips": [
     215259,
     21118,
@@ -756,6 +766,12 @@
     136687,
     242125,
     219686,
-    159392
+    159392,
+    29533,
+    160376,
+    106340,
+    76367,
+    106674,
+    215302
   ]
 }
