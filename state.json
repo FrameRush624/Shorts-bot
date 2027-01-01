@@ -1,5 +1,5 @@
 {
-  "episode": 57,
+  "episode": 58,
   "history": [
     {
       "ep": 1,
@@ -527,9 +527,19 @@
       "hook": "Ya tüm binalar pamuk gibi yumuşak malzemelerden inşa edilseydi?",
       "mood": "curious",
       "published_at": "2026-12-31"
+    },
+    {
+      "ep": 58,
+      "video_id": "bZnDFoQU49M",
+      "title": "Ya Tüm Şehirler Deniz Altına İnşa Edilseydi?",
+      "summary": "Tüm şehirlerin okyanus tabanına cam kubbeler altında taşınmasının fiziksel ve sosyal etkileri.",
+      "category": "Gelecek dünyası ve şehirler",
+      "hook": "Ya tüm şehirler devasa cam kubbeler altında okyanus tabanına taşınsaydı?",
+      "mood": "mysterious",
+      "published_at": "2027-01-01"
     }
   ],
-  "last_video_id": "x77SzkoHpi4",
+  "last_video_id": "bZnDFoQU49M",
   "used_clips": [
     215259,
     21118,
@@ -740,6 +750,12 @@
     249279,
     22592,
     161060,
-    166588
+    166588,
+    12866,
+    226063,
+    136687,
+    242125,
+    219686,
+    159392
   ]
 }
