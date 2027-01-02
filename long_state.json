@@ -35,12 +35,18 @@
    "topic": "Cem Sultan Olayı Yaşanmasaydı: Osmanlı'nın Haçlı Seferi Kabusu",
    "video_id": "mzRGYAdEL7I",
    "date": "2026-12-31"
+  },
+  {
+   "title": "II. Bayezid Tahttan İndirilmeseydi: Yavuz Trabzon'da Kalır mıydı?",
+   "topic": "II. Bayezid Tahttan İndirilmeseydi: Trabzon'dan Gelen Fırtına Yavuz Sultan Selim",
+   "video_id": "Fj2yfK3KT0Y",
+   "date": "2027-01-02"
   }
  ],
  "calendar": [
-  "II. Bayezid Tahttan İndirilmesecekti: Trabzon'dan Gelen Fırtına Yavuz Sultan Selim",
-  "İstanbul Depremi 1509: Küçük Kıyamet Osmanlı'yı Yok Etseydi",
-  "Rodos Kuşatması Başarısız Olsaydı: Akdeniz'de Haçlı Hakimiyeti"
+  "Şah İsmail ve Yavuz Sultan Selim: Çaldıran Savaşı'nın Kazananı Kim Olurdu?",
+  "Mercidabık Savaşı: Memlük Devleti Yıkılmasaydı Osmanlı Nasıl Etkilenirdi?",
+  "Yavuz Sultan Selim'in Doğu Seferi ve Safevi İmparatorluğu'nun Geleceği"
  ],
  "used": {
   "clips": [
@@ -234,7 +240,35 @@
    197898,
    22070,
    173137,
-   124170
+   124170,
+   253436,
+   214592,
+   141224,
+   168609,
+   325636,
+   132300,
+   166881,
+   99964,
+   305,
+   25144,
+   56592,
+   24408,
+   192687,
+   104038,
+   26991,
+   41342,
+   334302,
+   143325,
+   360197,
+   137528,
+   13679,
+   198048,
+   171970,
+   103078,
+   238543,
+   384849,
+   79087,
+   24412
   ],
   "images": [
    150773934,
@@ -264,7 +298,11 @@
    59161114,
    91315381,
    48897385,
-   27782488
+   27782488,
+   31393493,
+   4090170,
+   23254290,
+   10392548
   ]
  }
 }
